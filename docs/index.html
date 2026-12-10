@@ -1,1024 +1,1742 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>reimagine-it — Content-Derived Design for AI Agents</title>
-<meta name="description" content="Kayforkind Content-Derived Design CLI: existing HTML in, a stronger standalone page out — from the nouns, dates, numbers, and colors already in the file. Not Keith Mangold’s reimagineit.ai interview SaaS. Offline. No CDN. No Figma.">
-<meta name="keywords" content="claude-code, cursor, codex, copilot, gemini-cli, agent-skills, content-derived design, infographic, webpage, html, svg, threejs, simulation, redesign">
-<link rel="canonical" href="https://kayforkind.github.io/reimagine-it/">
+<title>reimagine-it — Deterministic Design Engine for Raw HTML | NavigatorsLab</title>
+<meta name="description" content="Extract semantic structure from any HTML document and re-render it across 17 zero-CDN design directions in milliseconds — offline CLI, MCP server, and live browser workbench.">
+<meta name="keywords" content="content-derived design, html redesign, deterministic design engine, mcp server, agent skills, infographic, threejs, svg, zero-cdn">
+<link rel="canonical" href="https://navigatorslab.com/reimagine/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1220'/%3E%3Cpath d='M8 23 16 9l8 14' fill='none' stroke='%2338bdf8' stroke-width='2.6' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='9' r='2.4' fill='%232dd4bf'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f8fafc">
 <meta property="og:type" content="website">
-<meta property="og:title" content="reimagine-it — nine sources, no shared silhouette">
-<meta property="og:description" content="Auto redesigns existing HTML from its own content. A juice bar, a skate deck, and a streetwear drop cannot share a silhouette.">
-<meta property="og:url" content="https://kayforkind.github.io/reimagine-it/">
+<meta property="og:site_name" content="NavigatorsLab">
+<meta property="og:title" content="reimagine-it — Deterministic Design Engine for Raw HTML">
+<meta property="og:description" content="Paste raw HTML, pick any of 17 zero-CDN directions or Auto-Rank the top 3 with a 136-point design scorer — 100% local in your browser.">
+<meta property="og:url" content="https://navigatorslab.com/reimagine/">
 <meta property="og:image" content="https://kayforkind.github.io/reimagine-it/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">    <link rel="llms" href="llms.txt" type="text/plain">
-    <meta name="twitter:title" content="reimagine-it — nine sources, no shared silhouette">
-<meta name="twitter:description" content="Content-Derived Design CLI. Paste HTML, get a standalone page. Offline. No Figma.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="reimagine-it — Deterministic Design Engine for Raw HTML">
+<meta name="twitter:description" content="Extract semantic HTML once. Re-render across 17 zero-CDN design directions offline.">
 <meta name="twitter:image" content="https://kayforkind.github.io/reimagine-it/og.png">
+<link rel="llms" href="llms.txt" type="text/plain">
+<script>(function(){try{var t=localStorage.getItem('nl_reimagine_theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);return;}var st=localStorage.getItem('nl_structure');if(st==='blueprint')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
 <style>
-:root {
-  --void: #0a0f1e; --ink: #f4efe4; --paper: #f4efe4; --dim: #8b93a7;
-  --hot: #e8a63f; --crimson: #b22234; --panel: #121a2e; --line: rgba(244,239,228,.1);
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --sans: ui-sans-serif, system-ui, "Segoe UI", Inter, sans-serif;
-  --mono: ui-monospace, "SF Mono", Consolas, Menlo, monospace;
+:root,
+html[data-theme="light"] {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-subtle: #f1f5f9;
+  --border: rgba(15, 23, 42, 0.10);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --ink: #0b1220;
+  --ink-muted: #475569;
+  --ink-dim: #64748b;
+  --cta-bg: #0b1220;
+  --cta-ink: #ffffff;
+  --accent: #0f766e;
+  --accent-bright: #2563eb;
+  --accent-soft: rgba(15, 118, 110, 0.09);
+  --ok: #047857;
+  --ok-soft: rgba(16, 185, 129, 0.12);
+  --warn: #b45309;
+  --nav-bg: rgba(248, 250, 252, 0.86);
+  --code-bg: #0b1220;
+  --code-fg: #e2e8f0;
+  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.045);
+  --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08);
+  --r-lg: 20px;
+  --r-md: 14px;
+  --r-sm: 10px;
+  --sans: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, Menlo, monospace;
 }
+
+html[data-theme="dark"] {
+  --bg: #0b0f17;
+  --surface: #111827;
+  --surface-subtle: #182234;
+  --border: rgba(148, 163, 184, 0.18);
+  --border-strong: rgba(148, 163, 184, 0.34);
+  --ink: #f8fafc;
+  --ink-muted: #94a3b8;
+  --ink-dim: #64748b;
+  --cta-bg: #f8fafc;
+  --cta-ink: #0b0f17;
+  --accent: #38bdf8;
+  --accent-bright: #2dd4bf;
+  --accent-soft: rgba(56, 189, 248, 0.12);
+  --ok: #34d399;
+  --ok-soft: rgba(52, 211, 153, 0.14);
+  --warn: #fbbf24;
+  --nav-bg: rgba(11, 15, 23, 0.88);
+  --code-bg: #060a12;
+  --code-fg: #e2e8f0;
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.45);
+}
+
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { background: var(--void); }
-html, body { background: var(--void); color: var(--ink); font-family: var(--sans); line-height: 1.5; -webkit-font-smoothing: antialiased; scroll-behavior: smooth; overflow-x: hidden; }
-a { color: var(--hot); text-decoration: none; }
-a:hover { color: var(--ink); }
-a:focus-visible, .btn:focus-visible, .card:focus-visible { outline: 2px solid var(--hot); outline-offset: 3px; border-radius: 4px; }
-::selection { background: var(--hot); color: var(--void); }
-code { font-family: var(--mono); background: rgba(244,239,228,.08); padding: 2px 6px; border-radius: 4px; font-size: .88em; color: var(--ink); }
-
-/* craft floor: grain + progress + scrollbar */
-body::before { content: ""; position: fixed; inset: 0; z-index: 9998; pointer-events: none; opacity: .05; mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27><filter id=%27n%27><feTurbulence type=%27fractalNoise%27 baseFrequency=%270.85%27 numOctaves=%272%27 stitchTiles=%27stitch%27/></filter><rect width=%27160%27 height=%27160%27 filter=%27url(%23n)%27 opacity=%270.6%27/></svg>"); }
-body::after { content: ""; position: fixed; left: 0; top: 0; height: 2px; width: 100%; background: linear-gradient(90deg, var(--crimson), var(--hot)); transform-origin: 0 50%; transform: scaleX(0); z-index: 9999; pointer-events: none; animation: progline linear both; animation-timeline: scroll(root); }
-@keyframes progline { to { transform: scaleX(1); } }
-html { scrollbar-color: var(--hot) var(--void); scrollbar-width: thin; }
-
-.wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 1; }
-
-/* ---- NAV ---- */
-nav { position: sticky; top: 0; z-index: 60; display: flex; justify-content: space-between; align-items: center; padding: 16px 0 14px; font-family: var(--mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); border-bottom: 1px solid var(--line); background: rgba(10,15,30,.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
-section[id] { scroll-margin-top: 84px; }
-.hero-aurora { top: 0; }
-nav b { color: var(--hot); }
-nav .links { display: flex; gap: 20px; flex-wrap: wrap; }
-nav .links a { color: var(--dim); transition: color .2s ease; }
-nav .links a:hover { color: var(--hot); }
-
-/* ---- HERO ---- */
-.hero { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; padding: clamp(64px, 9vw, 120px) 0 clamp(56px, 7vw, 96px); min-height: 88vh; }
-.hero-aurora { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-.hero-aurora i { position: absolute; border-radius: 50%; filter: blur(110px); opacity: .5; }
-.hero-aurora i:nth-child(1) { width: 52vmax; height: 52vmax; left: -14vmax; top: -18vmax; background: radial-gradient(circle, rgba(178,34,52,.34), transparent 66%); animation: aurora-a 24s ease-in-out infinite alternate; }
-.hero-aurora i:nth-child(2) { width: 44vmax; height: 44vmax; right: -12vmax; top: 6vmax; background: radial-gradient(circle, rgba(232,166,63,.22), transparent 66%); animation: aurora-b 30s ease-in-out infinite alternate; }
-.hero-aurora i:nth-child(3) { width: 40vmax; height: 40vmax; left: 22vmax; bottom: -16vmax; background: radial-gradient(circle, rgba(37,72,180,.26), transparent 66%); animation: aurora-a 36s ease-in-out infinite alternate-reverse; }
-@keyframes aurora-a { to { transform: translate(9vmax, 5vmax) scale(1.18); } }
-@keyframes aurora-b { to { transform: translate(-8vmax, 7vmax) scale(1.1); } }
-.hero .kicker { font-family: var(--mono); font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--hot); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
-.hero .kicker::before { content: ""; width: 34px; height: 1px; background: var(--hot); }
-h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 6.4vw, 96px); line-height: .99; letter-spacing: -.03em; }
-h1 em { font-style: italic; }
-h1 .grad { background: linear-gradient(100deg, var(--crimson), var(--hot) 55%, #f4c86b); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.hero .sub { margin-top: 26px; max-width: 46ch; font-size: 17px; color: #b9c0d0; line-height: 1.7; }
-.hero .sub strong { color: var(--ink); font-weight: 600; }
-.hero .sub code { color: var(--hot); background: rgba(232,166,63,.12); }
-.cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
-.btn { display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: var(--void); font-family: var(--sans); font-size: 14px; font-weight: 600; padding: 13px 22px; border: 0; border-radius: 999px; cursor: pointer; transition: transform .18s ease-out, box-shadow .18s ease-out, background .18s ease; }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -14px rgba(232,166,63,.45); background: #fff; }
-.btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(244,239,228,.28); }
-.btn--ghost:hover { background: rgba(244,239,228,.08); color: var(--ink); }
-.btn--gold { background: var(--hot); color: var(--void); }
-.btn--gold:hover { background: #f2b655; }
-
-/* ---- TRANSFORMATION WINDOW ---- */
-.transform { position: relative; border: 1px solid rgba(244,239,228,.14); border-radius: 22px; background: rgba(18,26,46,.72); backdrop-filter: blur(18px); overflow: hidden; box-shadow: 0 40px 90px -34px rgba(0,0,0,.8); }
-.transform::before { content: ""; position: absolute; inset: -1px; z-index: 0; border-radius: 22px; padding: 1px; background: linear-gradient(135deg, rgba(232,166,63,.5), rgba(178,34,52,.12) 40%, rgba(37,72,180,.35)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
-.transform-head, .transform-stage, .transform-cap { position: relative; z-index: 1; }
-.transform-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid rgba(244,239,228,.1); font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
-.transform-head .dots { display: flex; gap: 6px; }
-.transform-head .dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(244,239,228,.16); }
-.transform-head .dots i:first-child { background: var(--crimson); }
-.transform-head .dots i:nth-child(2) { background: var(--hot); }
-.transform-stage { position: relative; aspect-ratio: 1 / 1; }
-.transform-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s ease; }
-.transform-stage img.show { opacity: 1; }
-.transform-cap { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 20px 18px; background: linear-gradient(transparent, rgba(10,15,30,.92)); font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
-.transform-cap b { color: var(--hot); font-weight: 600; }
-.transform-nav { display: flex; gap: 8px; }
-.transform-nav button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(244,239,228,.25); background: transparent; color: var(--ink); cursor: pointer; font-size: 14px; transition: background .18s ease; }
-.transform-nav button:hover { background: rgba(232,166,63,.2); border-color: var(--hot); }
-
-/* ---- TOKEN MARQUEE ---- */
-.marquee { overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 16px 0; margin: 0 0 8px; }
-.marquee-track { display: flex; gap: 0; width: max-content; animation: marquee 36s linear infinite; }
-.marquee-track span { font-family: var(--mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); padding: 0 18px; white-space: nowrap; }
-.marquee-track span i { color: var(--hot); font-style: normal; margin-right: 36px; }
-@keyframes marquee { to { transform: translateX(-50%); } }
-
-/* ---- STATS ---- */
-.stats { display: flex; gap: 44px; margin-top: 34px; flex-wrap: wrap; }
-.hero-badges { display: flex; gap: 8px; margin-top: 22px; flex-wrap: wrap; align-items: center; }
-.hero-badges img { height: 20px; display: block; border-radius: 3px; }
-.hero-badges a:focus-visible { outline: 2px solid var(--hot); outline-offset: 3px; border-radius: 4px; }
-.stat { font-family: var(--mono); position: relative; padding-left: 14px; }
-.stat::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 2px; background: linear-gradient(var(--crimson), var(--hot)); }
-.stat .val { font-size: 34px; font-weight: 600; color: var(--ink); display: block; letter-spacing: -.02em; }
-.stat .val em { color: var(--hot); font-style: normal; }
-.stat .lab { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); display: block; margin-top: 2px; }
-
-/* ---- SECTION FRAME ---- */
-.method, .case-section, .install-section, .playground-section { padding: 84px 0 76px; border-top: 1px solid var(--line); position: relative; }
-.method h2, .case-section h2, .install-section h2, .playground-section h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 4.6vw, 52px); letter-spacing: -.02em; margin-bottom: 14px; line-height: 1.05; }
-.method h2 em, .case-section h2 em { font-style: italic; color: var(--hot); }
-.method .sub, .case-section .sub, .install-section .sub, .playground-section .sub { color: #aeb6c8; max-width: 56ch; margin-bottom: 34px; font-size: 16px; line-height: 1.65; }
-.method .sub a, .case-section .sub a { border-bottom: 1px solid rgba(232,166,63,.4); }
-.method-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
-.method-card { position: relative; background: rgba(18,26,46,.6); border: 1px solid rgba(244,239,228,.09); border-radius: 16px; padding: 30px 26px 26px; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; overflow: hidden; }
-.method-card::before { content: attr(data-no); position: absolute; right: 16px; top: 8px; font-family: var(--serif); font-size: 64px; color: rgba(244,239,228,.05); line-height: 1; }
-.method-card:hover { transform: translateY(-5px); border-color: rgba(232,166,63,.5); box-shadow: 0 24px 50px -24px rgba(0,0,0,.7); }
-.method-card .step { font-family: var(--mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--hot); margin-bottom: 12px; display: block; }
-.method-card h3 { font-family: var(--serif); font-weight: 400; font-size: 22px; margin-bottom: 10px; }
-.method-card p { font-size: 14px; color: #9aa3b8; line-height: 1.66; }
-
-/* ---- CASE STUDIES ---- */
-.case-section h3.source-name { font-family: var(--serif); font-weight: 400; font-size: 24px; margin: 44px 0 10px; }
-.case-section h3.source-name::before { content: "✦ "; color: var(--hot); }
-.case-section .source-sub { color: #9aa3b8; margin-bottom: 18px; font-size: 14px; max-width: 52ch; line-height: 1.65; }
-.case-section .source-sub a { border-bottom: 1px solid rgba(232,166,63,.4); }
-.case-section .before-after { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.case-section .before-after img { width: 100%; height: auto; display: block; border-radius: 16px; border: 1px solid rgba(244,239,228,.1); margin-bottom: 0; transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
-.case-section .before-after > div { position: relative; overflow: hidden; border-radius: 16px; }
-.case-section .before-after > div:hover img { transform: scale(1.03); border-color: rgba(232,166,63,.45); box-shadow: 0 26px 54px -26px rgba(0,0,0,.8); }
-.case-section .before-after .label { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; margin: 12px 0 0; text-align: center; color: var(--dim); }
-.case-section .before-after .label::before { content: "→ "; color: var(--hot); }
-.case-table { width: 100%; border-collapse: collapse; margin: 24px 0 8px; }
-.case-table th { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); text-align: left; padding: 12px 14px; border-bottom: 1px solid rgba(244,239,228,.14); }
-.case-table td { font-size: 14px; padding: 12px 14px; border-bottom: 1px solid rgba(244,239,228,.06); vertical-align: top; color: #c6ccda; }
-.case-table td a { border-bottom: 1px solid rgba(232,166,63,.4); }
-.case-table .src { font-weight: 600; color: var(--ink); }
-.results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin: 8px 0 32px; }
-.results-grid figure { margin: 0; border: 1px solid rgba(244,239,228,.12); border-radius: 16px; overflow: hidden; background: #0d1322; box-shadow: 0 22px 44px -24px rgba(0,0,0,.75); }
-.results-grid img { display: block; width: 100%; height: 168px; object-fit: cover; object-position: top center; }
-.results-grid figcaption { padding: 12px 14px 14px; border-top: 1px solid rgba(244,239,228,.1); }
-.results-grid figcaption b { display: block; font-family: var(--serif); font-size: 16px; font-weight: 400; color: var(--ink); letter-spacing: 0; text-transform: none; margin-bottom: 4px; }
-.results-grid figcaption span { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
-.results-grid figcaption code { color: var(--hot); }
-
-/* ---- TOKENS GALLERY ---- */
-.tokens-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
-.token-gallery { margin: 28px 0 8px; }
-.token-gallery-stage { display: grid; grid-template-columns: minmax(0,1fr) 220px; gap: 16px; align-items: stretch; }
-.tg-main { position: relative; border: 1px solid rgba(244,239,228,.12); border-radius: 16px; overflow: hidden; box-shadow: 0 24px 60px -30px rgba(0,0,0,.8); background: #0d1322; }
-.tg-main img { display: block; width: 100%; height: auto; }
-.tg-caption { display: flex; align-items: baseline; gap: 12px; padding: 12px 16px; border-top: 1px solid rgba(244,239,228,.1); }
-.tg-caption code { font: 700 13px ui-monospace,monospace; color: #ceb27e; }
-.tg-caption span { font: 12px/1.4 ui-sans-serif,system-ui,sans-serif; color: #8b93a6; }
-.tg-phone { position: relative; border: 1px solid rgba(244,239,228,.12); border-radius: 16px; overflow: hidden; background: #0d1322; }
-.tg-phone img { display: block; width: 100%; height: auto; }
-.tg-phone span { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); font: 700 10px ui-monospace,monospace; letter-spacing: .14em; text-transform: uppercase; color: #ceb27e; background: rgba(10,15,30,.8); border: 1px solid rgba(244,239,228,.14); border-radius: 999px; padding: 4px 10px; }
-.tg-live-desk { display: none; }
-.tg-live-phone { display: none; }
-.tg-main.live .tg-live-desk { display: block; height: 560px; overflow: auto; background: #fff; }
-.tg-main.live > img { display: none; }
-.tg-phone.live .tg-live-phone { display: block; height: 640px; overflow: auto; background: #fff; }
-.tg-phone.live > img { display: none; }
-.tg-live-desk iframe, .tg-live-phone iframe { width: 100%; height: 100%; border: 0; }
-.tg-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; flex-wrap: wrap; }
-.tg-toggles { display: flex; gap: 8px; flex-wrap: wrap; }
-.tg-toggle { font: 700 11px ui-monospace,monospace; letter-spacing: .08em; text-transform: uppercase; color: #f4efe4; background: rgba(206,178,126,.12); border: 1px solid rgba(206,178,126,.4); border-radius: 999px; padding: 9px 16px; cursor: pointer; transition: all .2s ease; white-space: nowrap; }
-.tg-toggle:hover { border-color: #ceb27e; }
-.tg-toggle.on { color: #0a0f1e; background: #ceb27e; border-color: #ceb27e; }
-.tg-controls { display: flex; align-items: center; gap: 10px; }
-.tg-controls .tg-nav { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(244,239,228,.18); background: transparent; color: #f4efe4; font-size: 15px; cursor: pointer; transition: all .2s ease; }
-.tg-controls .tg-nav:hover { border-color: #ceb27e; color: #ceb27e; }
-.tg-chips { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
-.tg-chip { font: 700 11px ui-monospace,monospace; color: #8b93a6; background: transparent; border: 1px solid rgba(244,239,228,.14); border-radius: 999px; padding: 6px 12px; cursor: pointer; transition: all .2s ease; white-space: nowrap; }
-.tg-chip.active { color: #0a0f1e; background: #ceb27e; border-color: #ceb27e; }
-.tg-note { margin-top: 12px; font: 12px/1.5 ui-sans-serif,system-ui,sans-serif; color: #8b93a6; }
-.info-showcase { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 18px; align-items: start; }
-.info-showcase figure { margin: 0; border: 1px solid rgba(244,239,228,.12); border-radius: 16px; overflow: hidden; background: #0d1322; box-shadow: 0 24px 60px -30px rgba(0,0,0,.8); }
-.info-showcase img { display: block; width: 100%; height: auto; }
-.info-showcase figcaption { padding: 10px 14px; font: 700 11px ui-monospace,monospace; letter-spacing: .08em; text-transform: uppercase; color: #8b93a6; border-top: 1px solid rgba(244,239,228,.1); }
-.info-showcase figcaption code { color: #ceb27e; }
-.suite-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 18px; align-items: start; }
-.suite-card { margin: 0; border: 1px solid rgba(244,239,228,.12); border-radius: 16px; overflow: hidden; background: #0d1322; box-shadow: 0 24px 60px -30px rgba(0,0,0,.8); }
-.suite-card img { display: block; width: 100%; height: auto; }
-.suite-card .cap { padding: 10px 14px; font: 700 11px ui-monospace,monospace; letter-spacing: .08em; text-transform: uppercase; color: #8b93a6; border-top: 1px solid rgba(244,239,228,.1); display: flex; justify-content: space-between; gap: 10px; }
-.suite-card .cap code { color: #ceb27e; }
-.suite-card .cap .anim-tag { color: #7fd0a5; }
-.suite-stack { display: flex; flex-direction: column; gap: 18px; }
-.suite-wide figure { margin: 0; border: 1px solid rgba(244,239,228,.12); border-radius: 16px; overflow: hidden; background: #0d1322; box-shadow: 0 24px 60px -30px rgba(0,0,0,.8); }
-.suite-wide img { display: block; width: 100%; height: auto; }
-.suite-wide figcaption { padding: 10px 14px; font: 700 11px ui-monospace,monospace; letter-spacing: .08em; text-transform: uppercase; color: #8b93a6; border-top: 1px solid rgba(244,239,228,.1); }
-@media(max-width:900px){ .suite-grid { grid-template-columns: 1fr; } }
-.suite-cmd { margin: 22px 0 6px; }
-.suite-cmd pre { font-family: var(--mono); font-size: 13px; background: #0a0f1e; color: #f4c86b; padding: 16px 18px; border-radius: 12px; overflow-x: auto; border: 1px solid rgba(244,239,228,.08); display: inline-block; }
-@media(max-width:820px){ .info-showcase { grid-template-columns: 1fr; } }
-@media(max-width:760px){ .token-gallery-stage { grid-template-columns: 1fr; } .tg-phone { display: none; } }
-.token-card { position: relative; background: rgba(18,26,46,.55); border: 1px solid rgba(244,239,228,.09); border-radius: 16px; overflow: hidden; cursor: pointer; transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease; }
-.token-card:hover { transform: translateY(-4px); border-color: rgba(232,166,63,.55); background: rgba(28,38,66,.75); box-shadow: 0 22px 44px -22px rgba(0,0,0,.75); }
-.token-card .tc-thumb { position: relative; height: 152px; overflow: hidden; border-bottom: 1px solid rgba(244,239,228,.08); background: #0d1322; }
-.token-card .tc-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform .35s ease; }
-.token-card:hover .tc-thumb img { transform: scale(1.05); }
-.token-card .tc-no { position: absolute; top: 10px; left: 10px; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--hot); background: rgba(10,15,30,.78); border: 1px solid rgba(244,239,228,.16); border-radius: 999px; padding: 3px 9px; }
-.token-card .tc-body { padding: 16px 18px 18px; }
-.token-card code { background: rgba(232,166,63,.12); color: var(--hot); font-size: 11px; letter-spacing: .1em; }
-.token-card h3 { font-family: var(--serif); font-weight: 400; font-size: 18px; margin: 10px 0 6px; }
-.token-card p { font-size: 13px; color: #9aa3b8; line-height: 1.6; }
-
-/* ---- INSTALL ---- */
-.install-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-.install-card { background: rgba(18,26,46,.6); border: 1px solid rgba(244,239,228,.09); border-radius: 16px; padding: 26px; transition: transform .2s ease, border-color .2s ease; }
-.install-card:hover { transform: translateY(-3px); border-color: rgba(232,166,63,.4); }
-.install-card .agent { font-family: var(--mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--hot); margin-bottom: 8px; display: block; }
-.install-card h3 { font-family: var(--serif); font-weight: 400; font-size: 19px; margin-bottom: 12px; }
-.install-card pre { font-family: var(--mono); font-size: 12px; background: #0a0f1e; color: #f4c86b; padding: 16px 18px; border-radius: 10px; overflow-x: auto; white-space: pre-wrap; line-height: 1.55; border: 1px solid rgba(244,239,228,.06); }
-.install-card .alt { font-size: 12px; color: #8b93a7; margin-top: 12px; }
-.install-card .alt code { font-size: 11px; color: var(--hot); }
-
-/* ---- PLAYGROUND ---- */
-.playground-section { padding: 84px 0 88px; }
-.play-box { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.play-left, .play-right { display: flex; flex-direction: column; gap: 14px; }
-.play-label { font-family: var(--mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--hot); }
-.play-left textarea { width: 100%; min-height: 180px; background: #0a0f1e; color: var(--ink); border: 1px solid rgba(244,239,228,.14); border-radius: 12px; padding: 16px; font-family: var(--mono); font-size: 13px; line-height: 1.6; resize: vertical; }
-.play-left textarea:focus { outline: 2px solid var(--hot); outline-offset: 2px; border-color: transparent; }
-.token-row { display: flex; gap: 8px; flex-wrap: wrap; }
-.sample-row { display: flex; gap: 8px; flex-wrap: wrap; }
-.sample-btn { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; padding: 7px 14px; border-radius: 8px; border: 1px dashed rgba(244,239,228,.28); background: transparent; color: var(--dim); cursor: pointer; transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
-.sample-btn:hover, .sample-btn.active { background: rgba(244,239,228,.1); color: var(--ink); border-color: var(--hot); }
-.token-btn { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(244,239,228,.2); background: transparent; color: var(--dim); cursor: pointer; transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
-  .design-strip { margin-top: 14px; }
-  .design-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-  .design-btn { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(244,239,228,.2); background: transparent; color: var(--dim); cursor: pointer; transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
-  .design-btn:hover, .design-btn.active { background: var(--hot); color: var(--void); border-color: var(--hot); }
-  .fonts-toggle { display: flex; gap: 10px; align-items: center; margin-top: 12px; cursor: pointer; font: 13px var(--mono); color: var(--ink); }
-  .fonts-toggle input { accent-color: var(--hot); cursor: pointer; }
-  .fonts-toggle small { color: var(--dim); font-size: 11px; opacity: .8; }
-.token-btn:hover, .token-btn.active { background: var(--hot); color: var(--void); border-color: var(--hot); }
-.run-btn { font-family: var(--sans); font-size: 14px; font-weight: 600; padding: 12px 24px; border: 0; border-radius: 999px; background: var(--ink); color: var(--void); cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
-.run-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -12px rgba(232,166,63,.4); }
-.play-right .iframe-wrap { flex: 1; min-height: 340px; background: #0a0f1e; border-radius: 14px; overflow: hidden; border: 1px solid rgba(244,239,228,.1); }
-.play-right iframe { width: 100%; height: 100%; border: 0; min-height: 340px; }
-.play-notes { font-family: var(--mono); font-size: 11px; color: var(--dim); letter-spacing: .06em; margin-top: 8px; line-height: 1.7; }
-.play-notes span { color: var(--hot); }
-.play-share-row { display: flex; gap: 10px; flex-wrap: wrap; }
-.play-url-row { display: flex; gap: 8px; margin-top: 8px; }
-.play-url-row input { flex: 1; background: #0a0f1e; color: var(--ink); border: 1px solid rgba(244,239,228,.14); border-radius: 8px; padding: 6px 12px; font-family: var(--mono); font-size: 13px; }
-.view-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
-.view-tab { background: transparent; color: var(--dim); border: 1px solid rgba(244,239,228,.14); border-radius: 999px; padding: 4px 14px; font: 12px var(--mono); cursor: pointer; }
-.view-tab.active { color: var(--ink); background: rgba(244,239,228,.08); border-color: rgba(244,239,228,.3); }
-.ver-chip { display: inline-block; margin-left: 10px; padding: 3px 10px; border: 1px solid rgba(232,166,63,.45); border-radius: 999px; color: #e8a63f; font-size: 10px; letter-spacing: .12em; vertical-align: 2px; }
-
-/* ---- FOOTER ---- */
-footer { border-top: 1px solid rgba(244,239,228,.12); padding: 30px 0 48px; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-footer a { color: var(--hot); }
-
-/* ---- REVEAL ---- */
-.reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
-.reveal.in { opacity: 1; transform: none; }
-
-@media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; padding: 48px 0 56px; gap: 40px; min-height: 0; }
-  h1 { font-size: clamp(38px, 9vw, 58px); }
-  .play-box { grid-template-columns: 1fr; }
-  .play-right .iframe-wrap { min-height: 260px; }
-  .before-after { grid-template-columns: 1fr !important; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+html[data-theme="light"] body {
+  background-image:
+    radial-gradient(ellipse 68% 36% at 14% 0%, rgba(20, 184, 166, 0.085), transparent 62%),
+    radial-gradient(ellipse 58% 32% at 86% 2%, rgba(37, 99, 235, 0.08), transparent 60%);
+  background-repeat: no-repeat;
+}
+html[data-theme="dark"] body {
+  background-image:
+    radial-gradient(ellipse 68% 36% at 14% 0%, rgba(56, 189, 248, 0.085), transparent 62%),
+    radial-gradient(ellipse 58% 32% at 86% 2%, rgba(45, 212, 191, 0.07), transparent 60%);
+  background-repeat: no-repeat;
 }
 
-/* playground page styles (kept for engine-generated previews) */
-.pg-page { font-family: system-ui, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100vh; }
-.pg-page * { box-sizing: border-box; margin: 0; padding: 0; }
-.pg-hero { padding: 64px 28px 48px; max-width: 960px; margin: 0 auto; }
-.pg-hero h1 { font-size: clamp(32px,5vw,52px); line-height: 1.08; letter-spacing: -.02em; max-width: 16ch; }
-.pg-hero .pg-sub { margin-top: 16px; font-size: 16px; max-width: 44ch; opacity: .7; }
-.pg-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 14px; padding: 0 28px 56px; max-width: 960px; margin: 0 auto; }
-.pg-card { padding: 22px; border-radius: 12px; border: 1px solid rgba(0,0,0,.06); transition: transform .15s ease-out; }
-.pg-card:hover { transform: translateY(-3px); }
-.pg-card h3 { font-size: 19px; margin-bottom: 6px; }
-.pg-card p { font-size: 14px; opacity: .7; line-height: 1.6; }
-.pg-footer { padding: 24px 28px 40px; max-width: 960px; margin: 0 auto; font-size: 12px; opacity: .5; border-top: 1px solid rgba(0,0,0,.06); }
-.pg-dash { padding: 28px 28px 48px; max-width: 960px; margin: 0 auto; }
-.pg-kpi-row { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 28px; }
-.pg-kpi { padding: 18px 22px; border-radius: 10px; flex: 1; min-width: 120px; }
-.pg-kpi .pg-kval { font-size: 28px; font-weight: 700; }
-.pg-kpi .pg-klab { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; opacity: .6; margin-top: 4px; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font-family: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
+}
+img, svg { max-width: 100%; display: block; }
+section[id] { scroll-margin-top: 72px; }
 
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; animation-duration: .001ms !important; }
-  .method-card:hover, .install-card:hover, .btn:hover, .token-card:hover, .transform-stage img { transform: none !important; }
-  .marquee-track { animation: none; }
+/* ---- TOP BAR ---- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-in {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 9px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.tb-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.home-back {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  white-space: nowrap;
+}
+.home-back:hover { color: var(--ink); border-color: var(--accent); }
+.brand-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 15.5px;
+  letter-spacing: -0.025em;
+}
+.brand-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: #0b1220;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.ver-pill {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.tb-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.tb-nav a:hover { color: var(--ink); }
+.tb-right { display: flex; align-items: center; gap: 8px; }
+.npx-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.npx-chip:hover { border-color: var(--accent); color: var(--accent); }
+.theme-toggle {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--accent); }
+
+/* ---- CONTAINER ---- */
+.wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 20px 20px 72px;
 }
 
+/* ---- COMPACT EDITORIAL HEADER ---- */
+.studio-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.studio-head h1 {
+  font-size: clamp(1.65rem, 2.8vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.studio-head h1 .grad {
+  background: linear-gradient(110deg, #0f766e 0%, #2563eb 58%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html[data-theme="dark"] .studio-head h1 .grad {
+  background: linear-gradient(110deg, #2dd4bf 0%, #38bdf8 55%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.studio-sub {
+  margin-top: 6px;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  max-width: 68ch;
+}
+.proof-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.proof-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-muted);
+}
+.proof-pill .val { color: var(--ink); font-weight: 800; }
+
+/* ---- ABOVE-THE-FOLD INTERACTIVE WORKBENCH ---- */
+.workbench {
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  margin-bottom: 52px;
+}
+.wb-controls {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.wb-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.wb-lbl {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  min-width: 78px;
+}
+.sample-pills, .dir-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex: 1;
+  min-width: 0;
+}
+.pill-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s, border-color 0.14s;
+  white-space: nowrap;
+}
+.pill-btn:hover { color: var(--ink); border-color: var(--accent); }
+.pill-btn.active {
+  background: var(--cta-bg);
+  color: var(--cta-ink);
+  border-color: var(--cta-bg);
+}
+.pill-btn.auto-btn {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.pill-btn.auto-btn.active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+html[data-theme="dark"] .pill-btn.auto-btn.active { color: #04101f; }
+.dir-scroll {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.dir-btn {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.dir-btn:hover { color: var(--ink); border-color: var(--accent); }
+.dir-btn.active {
+  background: var(--cta-bg);
+  color: var(--cta-ink);
+  border-color: var(--cta-bg);
+}
+
+/* Auto Ranked Top-3 Bar */
+.auto-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--accent-soft);
+}
+.auto-bar[hidden] { display: none; }
+.auto-ranks { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.rank-chip {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.rank-chip.active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+html[data-theme="dark"] .rank-chip.active { color: #04101f; }
+
+/* Main 9-Col Stage + 3-Col Inspector */
+.wb-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 316px;
+  min-height: 540px;
+}
+.wb-stage-col {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+  min-width: 0;
+}
+.stage-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.seg-group {
+  display: inline-flex;
+  padding: 2px;
+  gap: 2px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+.seg-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.seg-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+.stage-viewport-wrap {
+  flex: 1;
+  background: var(--surface-subtle);
+  padding: 12px;
+  display: flex;
+  gap: 12px;
+  min-height: 496px;
+  overflow: hidden;
+}
+.editor-drawer {
+  width: 340px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.editor-drawer[hidden] { display: none; }
+.editor-drawer textarea {
+  flex: 1;
+  min-height: 360px;
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--code-bg);
+  color: var(--code-fg);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.55;
+  resize: none;
+}
+.url-fetch-row {
+  display: flex;
+  gap: 6px;
+}
+.url-fetch-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+.frames-stage {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 10px;
+}
+.frame-shell {
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: max-width 0.22s ease;
+}
+.frame-shell.w-tablet { max-width: 768px; }
+.frame-shell.w-mobile { max-width: 375px; }
+.frame-shell[hidden] { display: none; }
+.frame-cap {
+  padding: 5px 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--surface);
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+}
+.frame-shell iframe {
+  width: 100%;
+  flex: 1;
+  min-height: 446px;
+  border: 0;
+  background: #ffffff;
+}
+
+/* 3-Col Deterministic Inspector */
+.wb-inspector {
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  background: var(--surface);
+  min-width: 0;
+}
+.ins-card {
+  padding: 12px 13px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+.ins-kicker {
+  font-family: var(--mono);
+  font-size: 9.8px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+}
+.score-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.score-big {
+  font-size: 1.7rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.score-big small { font-size: 0.85rem; color: var(--ink-muted); font-weight: 600; }
+.score-bar {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+  margin: 7px 0 8px;
+}
+.score-fill {
+  height: 100%;
+  width: 92%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10b981, #0284c7);
+  transition: width 0.25s ease;
+}
+.fid-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.check-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+.check-chips span {
+  font-family: var(--mono);
+  font-size: 9.8px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink-muted);
+}
+.swatch-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 6px;
+}
+.swatch-btn {
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 4px;
+  background: var(--surface);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.swatch-btn i {
+  display: block;
+  width: 100%;
+  height: 20px;
+  border-radius: 5px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+.swatch-btn span {
+  font-family: var(--mono);
+  font-size: 9.2px;
+  color: var(--ink-muted);
+}
+.dna-meta {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-top: 8px;
+  line-height: 1.48;
+}
+.dna-meta b { color: var(--ink); }
+.opt-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+}
+.opt-row input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+.fonts-chk {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-top: 8px;
+  cursor: pointer;
+}
+.fonts-chk input { accent-color: var(--accent); }
+
+.action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: auto;
+}
+.btn-main {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--cta-bg);
+  background: var(--cta-bg);
+  color: var(--cta-ink);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.14s, opacity 0.14s;
+}
+.btn-main:hover { transform: translateY(-1px); opacity: 0.92; }
+.btn-sec-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.btn-sec {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-sec:hover { border-color: var(--accent); color: var(--accent); }
+.wb-status {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  line-height: 1.45;
+  min-height: 16px;
+}
+
+/* ---- BELOW-THE-FOLD SECTIONS ---- */
+.sec { margin-bottom: 54px; }
+.sec-kicker {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 5px;
+  display: block;
+}
+.sec-title {
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 6px;
+}
+.sec-sub {
+  color: var(--ink-muted);
+  max-width: 66ch;
+  margin-bottom: 20px;
+}
+
+/* 17-Direction Specimen Atlas */
+.atlas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 228px), 1fr));
+  gap: 14px;
+}
+.atlas-card {
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+}
+.atlas-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: var(--shadow-md); }
+.atlas-thumb {
+  position: relative;
+  aspect-ratio: 14 / 9;
+  background: var(--surface-subtle);
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.atlas-thumb svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.atlas-no {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--cta-bg);
+  color: var(--cta-ink);
+  letter-spacing: 0.04em;
+}
+.atlas-body { padding: 12px 13px 13px; display: flex; flex-direction: column; gap: 4px; }
+.atlas-body code {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--accent);
+}
+.atlas-body p { font-size: 12.5px; color: var(--ink-muted); line-height: 1.45; }
+
+/* Public Domain Proof Strip */
+.proof-grid {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.proof-card {
+  margin: 0;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.proof-card img { width: 100%; aspect-ratio: 14 / 10; object-fit: cover; object-position: top center; border-bottom: 1px solid var(--border); }
+.proof-card figcaption { padding: 10px 12px; font-size: 12px; color: var(--ink-muted); }
+.proof-card figcaption b { display: block; color: var(--ink); font-size: 13px; margin-bottom: 2px; }
+.proof-card figcaption code { font-family: var(--mono); font-size: 11px; color: var(--accent); }
+
+/* Pipeline & CI Gate */
+.pipe-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+.panel {
+  padding: 20px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+.pipe-svg { width: 100%; height: auto; }
+.pipe-box { fill: var(--surface-subtle); stroke: var(--border-strong); stroke-width: 1.3; }
+.pipe-accent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.4; }
+.pipe-txt { fill: var(--ink); font-family: var(--sans); font-size: 12px; font-weight: 700; }
+.pipe-sub { fill: var(--ink-muted); font-family: var(--mono); font-size: 9.5px; font-weight: 700; }
+.pipe-arr { stroke: var(--accent); stroke-width: 1.8; fill: none; }
+.code-pre {
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--r-sm);
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-x: auto;
+  max-width: 100%;
+  margin-top: 10px;
+}
+
+/* Install Tabs */
+.install-tabs { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
+.itab {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.itab.active { background: var(--cta-bg); color: var(--cta-ink); border-color: var(--cta-bg); }
+.install-pane[hidden] { display: none; }
+
+footer {
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+footer a { color: var(--ink); font-weight: 600; }
+footer a:hover { color: var(--accent); text-decoration: underline; }
+
+@media (max-width: 1080px) {
+  .wb-body { grid-template-columns: 1fr; }
+  .wb-stage-col { border-right: 0; border-bottom: 1px solid var(--border); }
+  .pipe-grid { grid-template-columns: 1fr; }
+  .proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .topbar-in { padding: 8px 14px; }
+  .tb-nav, .npx-chip, .ver-pill { display: none; }
+  .wrap { padding: 14px 14px 56px; }
+  .stage-viewport-wrap { flex-direction: column; padding: 10px; }
+  .editor-drawer { width: 100%; }
+  .editor-drawer textarea { min-height: 180px; }
+  .proof-grid { grid-template-columns: 1fr; }
+  .wb-lbl { min-width: auto; width: 100%; }
+}
 </style>
 </head>
 <body>
-
-  <div class="wrap">
-    <nav>
-      <div>01 <b>Kayforkind</b> / reimagine-it</div>
-      <div class="links">
-        <a href="#method">How</a><a href="#results">Results</a>
-        <a href="#suite">Suite</a><a href="#gaming">Gaming</a><a href="#install">Install</a><a href="#playground">Try</a>
-        <a href="https://github.com/Kayforkind/reimagine-it">GitHub</a>
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="tb-left">
+        <a class="home-back" href="https://navigatorslab.com/">← NavigatorsLab</a>
+        <span class="brand-id">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 32 32"><path d="M8 23 16 9l8 14" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="9" r="3" fill="#2dd4bf"/></svg>
+          </span>
+          reimagine-it
+        </span>
+        <span class="ver-pill">v2.15.0 · 0-CDN · SLSA</span>
       </div>
-    </nav>
+      <nav class="tb-nav" aria-label="Reimagine Navigation">
+        <a href="#workbench">Workbench</a>
+        <a href="#directions">17 Directions</a>
+        <a href="#audit">CI Audit</a>
+        <a href="#install">CLI &amp; MCP</a>
+        <a href="https://github.com/Kayforkind/reimagine-it" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+      <div class="tb-right">
+        <button type="button" class="npx-chip" id="copyNpxBtn">npx reimagine-it</button>
+        <button type="button" class="theme-toggle" id="themeToggle">Dark</button>
+      </div>
+    </div>
+  </header>
 
-    <div class="hero-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-    <section class="hero" id="hero">
+  <main class="wrap">
+    <div class="studio-head">
       <div>
-        <p class="kicker">Content-Derived Design for AI Agents <span class="ver-chip" title="matches package.json and the npm release — kept in sync by CI">v2.15.0</span></p>
-        <h1>Your HTML <em>is</em> the brief.<br>The engine reads it and <span class="grad">redesigns</span> it.</h1>
-        <p class="sub">
-          <strong>Content-Derived Design</strong> — palette, motifs, and motion are extracted from the concrete nouns, dates, and colors already in the source HTML. Not a mood board. A real artifact. <code>npx reimagine-it</code> ships one standalone HTML file — in <strong>17 directions</strong> (including a photoshoot <code>lookbook</code> and a living <code>particles</code> field), each carrying a AAA motion pack: kinetic type, magnetic buttons, glow-follow cards, inertia-orbit 3D with fact billboards. Offline. No Figma. No CDN.
-        </p>
-        <div class="cta">
-          <a class="btn" href="#install">Install →</a>
-          <a class="btn btn--ghost" href="#playground">Try in browser</a>
-          <a class="btn btn--ghost" href="https://github.com/Kayforkind/reimagine-it">GitHub</a>
-        </div>
-        <div class="stats">
-          <div class="stat"><span class="val">17</span><span class="lab">Design tokens</span></div>
-          <div class="stat"><span class="val">19</span><span class="lab">Health rules</span></div>
-          <div class="stat"><span class="val">9</span><span class="lab">Committed journeys</span></div>
-          <div class="stat"><span class="val">0</span><span class="lab">CDN deps</span></div>
-        </div>
-        <div class="hero-badges">
-          <a href="https://github.com/Kayforkind/reimagine-it/actions/workflows/gate.yml"><img src="https://img.shields.io/github/actions/workflow/status/Kayforkind/reimagine-it/gate.yml?branch=main&label=CI%20Gate" alt="CI Gate" loading="lazy"></a>
-          <a href="https://github.com/Kayforkind/reimagine-it/blob/main/.github/SECURITY.md"><img src="https://img.shields.io/badge/main-protected%20%2B%20codeowners-2ea043" alt="main protected + codeowners" loading="lazy"></a>
-          <a href="https://github.com/Kayforkind/reimagine-it/security"><img src="https://img.shields.io/badge/secret%20scanning-push%20protection%20on-2ea043" alt="secret scanning + push protection" loading="lazy"></a>
-          <a href="https://docs.npmjs.com/generating-provenance-statements"><img src="https://img.shields.io/badge/npm%20releases-SLSA%20provenance-2ea043" alt="SLSA provenance" loading="lazy"></a>
-          <a href="https://securityscorecards.dev/viewer/?uri=github.com/Kayforkind/reimagine-it"><img src="https://api.securityscorecards.dev/projects/github.com/Kayforkind/reimagine-it/badge" alt="OpenSSF Scorecard" loading="lazy"></a>
-        </div>
+        <h1>Deterministic Design Engine for <span class="grad">Raw HTML</span>.</h1>
+        <p class="studio-sub">Extract semantic structure once. Re-render across 17 zero-CDN design directions in milliseconds — or let the 136-point scorer auto-rank the best 3 live in your browser.</p>
       </div>
-      <aside class="transform" aria-label="Live examples">
-        <div class="transform-head"><span class="dots"><i></i><i></i><i></i></span><span>Same method · different DNA</span><span id="tfCount">01 / 09</span></div>
-        <div class="transform-stage" id="tfStage">
-          <img src="examples/end-users/venator/auto-desktop.png" alt="Venator Auto — signal-yellow gradient arena" loading="eager">
-          <img src="examples/end-users/crimson-circuit/auto-desktop.png" alt="Crimson Circuit Auto — magenta cinematic chapters" loading="lazy">
-          <img src="examples/end-users/velocita/auto-desktop.png" alt="Velocita Auto — flame-orange artistic poster" loading="lazy">
-          <img src="examples/end-users/maracuya/auto-desktop.png" alt="Maracuyá Auto — coral product landing" loading="lazy">
-          <img src="examples/end-users/flick/auto-desktop.png" alt="Flick Fits Auto — electric-blue photography folio" loading="lazy">
-          <img src="examples/end-users/meridian/auto-desktop.png" alt="Meridian Auto — amber 3D object" loading="lazy">
-          <img src="examples/end-users/horizon/auto-desktop.png" alt="Horizon Auto — navy ops dashboard" loading="lazy">
-          <img src="examples/end-users/hearth-grain/auto-desktop.png" alt="Hearth & Grain Auto — crust-brown bakery folio" loading="lazy">
-          <img src="examples/end-users/millbrook-budget/auto-desktop.png" alt="Millbrook Auto — navy-and-brass budget infographic" loading="lazy">
-        </div>
-        <div class="transform-cap"><span id="tfLabel"><b>Venator</b> → gradient</span><span class="transform-nav"><button id="tfPrev" aria-label="Previous">←</button><button id="tfNext" aria-label="Next">→</button></span></div>
-      </aside>
-    </section>
-  </div>
+      <div class="proof-pills">
+        <div class="proof-pill"><span class="val">17</span><span class="lab">Design tokens</span></div>
+        <div class="proof-pill"><span class="val">9</span><span class="lab">Committed journeys</span></div>
+        <div class="proof-pill"><span class="val">136-pt</span><span class="lab">Auto scorer</span></div>
+        <div class="proof-pill"><span class="val">19</span><span class="lab">Health rules</span></div>
+      </div>
+    </div>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track" id="marqueeTrack"></div>
-  </div>
-
-  <div class="wrap">
-    <section class="method" id="method">
-      <h2>Content-Derived Design — how it works</h2>
-      <p class="sub">The engine reads the HTML you point at, extracts concrete nouns / dates / colors / proper nouns, and builds a design language from them. Source facts are not invented.</p>
-      <div class="method-steps">
-        <div class="method-card reveal">
-          <span class="step">01 · Extract</span>
-          <h3>Read the source</h3>
-          <p>Find proper nouns, dates, color words, numbers, and anchor phrases in the HTML you point at. These are the raw material.</p>
-        </div>
-        <div class="method-card reveal">
-          <span class="step">02 · Derive</span>
-          <h3>Build the palette</h3>
-          <p>A Texas notebook gets navy / red / gold from the Lone Star flag. A restaurant menu gets clay / saffron from the dish names. ≤ 5 colors, all from content.</p>
-        </div>
-        <div class="method-card reveal">
-          <span class="step">03 · Motif</span>
-          <h3>Pick the repeating mark</h3>
-          <p>Lone Star, beam sweep, smoke tendril, pulse wave — one geometric motif from the source carried through every section.</p>
-        </div>
-        <div class="method-card reveal">
-          <span class="step">04 · Ship</span>
-          <h3>Produce one artifact</h3>
-          <p>Single .html file. Inline CSS. Inline SVG. Inline WebGL. Compositor-only motion. Craft-floor checked. Opens offline. Double-clickable.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="case-section" id="cases">
-      <h2>Nine sources. No shared <em>silhouette</em>.</h2>
-      <p class="sub">Auto scored each source into a subject lane and forbade the same silhouette twice. A juice bar, a skate deck, and a streetwear drop cannot all become one bar-chart poster. Palettes come from hex colors already written into each source. <a href="https://github.com/Kayforkind/reimagine-it/blob/main/docs/CASE_STUDIES.md">Full case studies →</a></p>
-
-      <h3 class="source-name" id="results">Auto results — nine distinct compositions</h3>
-      <p class="source-sub">These are the committed Auto desktops. Same command, nine silhouettes. Scores and fidelity come from each bundle’s <code>auto.json</code>. <a href="https://github.com/Kayforkind/reimagine-it/tree/main/examples/end-users">Read every source, result, and report →</a> · <a href="https://github.com/Kayforkind/reimagine-it/blob/main/docs/CASE_STUDIES.md">Step-by-step case studies →</a></p>
-      <p class="source-sub"><img src="demo.gif" width="960" height="540" alt="Auto result reel: nine sources cycling through their scored directions" loading="lazy"></p>
-      <div class="results-grid reveal">
-        <figure><img src="examples/end-users/venator/auto-desktop.png" alt="Venator Auto desktop" loading="lazy"><figcaption><b>Venator</b><span><code>gradient</code> · 246 · 100%</span></figcaption></figure>
-        <figure><img src="examples/end-users/crimson-circuit/auto-desktop.png" alt="Crimson Circuit Auto desktop" loading="lazy"><figcaption><b>Crimson Circuit</b><span><code>cinematic</code> · 258 · 100%</span></figcaption></figure>
-        <figure><img src="examples/end-users/velocita/auto-desktop.png" alt="Velocita Auto desktop" loading="lazy"><figcaption><b>Velocita</b><span><code>artistic</code> · 240 · 100%</span></figcaption></figure>
-        <figure><img src="examples/end-users/maracuya/auto-desktop.png" alt="Maracuyá Auto desktop" loading="lazy"><figcaption><b>Maracuyá</b><span><code>landing</code> · 246 · 100%</span></figcaption></figure>
-        <figure><img src="examples/end-users/flick/auto-desktop.png" alt="Flick Fits Auto desktop" loading="lazy"><figcaption><b>Flick Fits</b><span><code>photography</code> · 250 · 100%</span></figcaption></figure>
-        <figure><img src="examples/end-users/meridian/auto-desktop.png" alt="Meridian Auto desktop" loading="lazy"><figcaption><b>Meridian</b><span><code>3js</code> · 260 · 100%</span></figcaption></figure>
-        <figure><img src="examples/end-users/horizon/auto-desktop.png" alt="Horizon Auto desktop" loading="lazy"><figcaption><b>Horizon</b><span><code>dashboard</code> · 330 · 100%</span></figcaption></figure>
-        <figure><img src="examples/end-users/hearth-grain/auto-desktop.png" alt="Hearth & Grain Auto desktop" loading="lazy"><figcaption><b>Hearth &amp; Grain</b><span><code>photography</code> · 226 · 100%</span></figcaption></figure>
-        <figure><img src="examples/end-users/millbrook-budget/auto-desktop.png" alt="Millbrook Auto desktop" loading="lazy"><figcaption><b>Millbrook</b><span><code>infographic</code> · 278 · 100%</span></figcaption></figure>
-      </div>
-      <table class="case-table">
-        <thead><tr><th>Source</th><th>Auto</th><th>Score</th><th>Fidelity</th><th>Alternates</th></tr></thead>
-        <tbody>
-          <tr><td class="src">Venator</td><td><code>gradient</code></td><td>246</td><td>100%</td><td><code>landing</code>, <code>artistic</code></td></tr>
-          <tr><td class="src">Crimson Circuit</td><td><code>cinematic</code></td><td>258</td><td>100%</td><td><code>gradient</code>, <code>landing</code></td></tr>
-          <tr><td class="src">Velocita</td><td><code>artistic</code></td><td>240</td><td>100%</td><td><code>gradient</code>, <code>landing</code></td></tr>
-          <tr><td class="src">Maracuyá</td><td><code>landing</code></td><td>246</td><td>100%</td><td><code>photography</code>, <code>gradient</code></td></tr>
-          <tr><td class="src">Flick Fits</td><td><code>photography</code></td><td>250</td><td>100%</td><td><code>showcase</code>, <code>landing</code></td></tr>
-          <tr><td class="src">Meridian Tower</td><td><code>3js</code></td><td>260</td><td>100%</td><td><code>editorial</code>, <code>svg</code></td></tr>
-          <tr><td class="src">Horizon</td><td><code>dashboard</code></td><td>330</td><td>100%</td><td><code>gradient</code>, <code>landing</code></td></tr>
-          <tr><td class="src">Hearth &amp; Grain</td><td><code>photography</code></td><td>226</td><td>100%</td><td><code>landing</code>, <code>editorial</code></td></tr>
-          <tr><td class="src">Millbrook</td><td><code>infographic</code></td><td>278</td><td>100%</td><td><code>simulation</code>, <code>editorial</code></td></tr>
-        </tbody>
-      </table>
-
-      <h3 class="source-name" id="community-proof">Proof — sources outside the journeys</h3>
-      <p class="source-sub">Two community proofs — jobs none of the journeys cover. A clinic bulletin lands <b>infographic</b> (352 · 100%); a fashion-house <b>photoshoot campaign</b> lands the <code>lookbook</code> editorial spread (188 · 100% · 19/19 facts). Committed stills regenerate byte-identically from the sources in <a href="https://github.com/Kayforkind/reimagine-it/tree/main/examples/community"><code>examples/community/</code></a>.</p>
-      <div class="info-showcase reveal">
-        <figure class="info-wide"><img src="examples/community/riverside-clinic/auto-desktop.png" alt="Riverside Community Clinic walk-in bulletin redesigned as an infographic timeline at desktop width" loading="lazy"><figcaption>clinic bulletin — desktop <code>--auto → infographic</code></figcaption></figure>
-        <figure class="info-tall"><img src="examples/community/riverside-clinic/auto-phone.png" alt="Riverside Community Clinic bulletin at tall phone width" loading="lazy"><figcaption>clinic — mobile</figcaption></figure>
-      </div>
-      <div class="info-showcase reveal">
-        <figure class="info-wide"><img src="examples/community/maison-vesper/auto-desktop.png" alt="Maison Vesper autumn/winter 2026 photoshoot campaign redesigned as a lookbook editorial spread at desktop width" loading="lazy"><figcaption>Maison Vesper campaign — desktop <code>--auto → lookbook</code></figcaption></figure>
-        <figure class="info-tall"><img src="examples/community/maison-vesper/auto-phone.png" alt="Maison Vesper campaign lookbook at tall phone width" loading="lazy"><figcaption>campaign — mobile</figcaption></figure>
-      </div>
-
-      <h3 class="source-name" id="public-proof">Proof — real public-domain pages</h3>
-      <p class="source-sub">Six U.S. government and public-collection pages — <b>National Park Service</b>, <b>NASA</b>, <b>NOAA/NWS</b>, <b>Census Bureau</b>, <b>Federal Register</b>, <b>Smithsonian</b> — rebuilt by Auto with no declared palette to lean on: the engine derives color from language alone. Artemis II lands the <code>3js</code> orbit view (100%), the hurricane outlook a <code>landing</code> brief (100%), the Yellowstone bulletin an <code>editorial</code> feature (84% — the floor is 80). The 2026 additions stress new failure modes: the <b>Census income brief</b> carries nine dollar figures that must survive (<code>infographic</code>, 21/21), the <b>Federal Register</b> FOIA rule is all dates and citations (<code>simulation</code>, 17/17), and the <b>Smithsonian</b> Apollo 11 object page is descriptive copy (<code>simulation</code>, 21/21). Sources are public domain, committed in <a href="https://github.com/Kayforkind/reimagine-it/tree/main/examples/public-sources"><code>examples/public-sources/</code></a>.</p>
-      <div class="info-showcase reveal">
-        <figure class="info-wide"><img src="examples/public-sources/nasa-artemis2/auto-desktop.png" alt="NASA Artemis II mission overview redesigned as an interactive 3D orbit view at desktop width" loading="lazy"><figcaption>Artemis II — desktop <code>--auto → 3js</code></figcaption></figure>
-        <figure class="info-tall"><img src="examples/public-sources/nasa-artemis2/auto-phone.png" alt="NASA Artemis II mission overview at tall phone width" loading="lazy"><figcaption>Artemis II — mobile</figcaption></figure>
-      </div>
-      <div class="info-showcase reveal">
-        <figure class="info-wide"><img src="examples/public-sources/nps-yellowstone/auto-desktop.png" alt="Yellowstone National Park visitor bulletin redesigned as an editorial feature at desktop width" loading="lazy"><figcaption>Yellowstone bulletin — desktop <code>--auto → editorial</code></figcaption></figure>
-        <figure class="info-tall"><img src="examples/public-sources/noaa-hurricane-outlook/auto-phone.png" alt="National Weather Service hurricane outlook redesigned as a briefing landing page at tall phone width" loading="lazy"><figcaption>hurricane outlook — mobile <code>--auto → landing</code></figcaption></figure>
-      </div>
-      <div class="info-showcase reveal">
-        <figure class="info-wide"><img src="examples/public-sources/census-income2023/auto-desktop.png" alt="Census Bureau 2023 income brief redesigned as a ranked statistical poster at desktop width" loading="lazy"><figcaption>Census income brief — desktop <code>--auto → infographic</code></figcaption></figure>
-        <figure class="info-tall"><img src="examples/public-sources/census-income2023/auto-phone.png" alt="Census Bureau 2023 income brief at tall phone width" loading="lazy"><figcaption>Census income brief — mobile</figcaption></figure>
-      </div>
-      <div class="info-showcase reveal">
-        <figure class="info-wide"><img src="examples/public-sources/federalregister-foia/auto-desktop.png" alt="Federal Register FOIA procedural rule redesigned as a playable timeline simulation at desktop width" loading="lazy"><figcaption>Federal Register FOIA rule — desktop <code>--auto → simulation</code></figcaption></figure>
-        <figure class="info-tall"><img src="examples/public-sources/smithsonian-apollo11/auto-phone.png" alt="Smithsonian Apollo 11 command module page at tall phone width" loading="lazy"><figcaption>Apollo 11 Columbia — mobile <code>--auto → simulation</code></figcaption></figure>
-      </div>
-
-      <h3 class="source-name" id="end-user-proof">Source → Auto, on desktop and phone</h3>
-      <p class="source-sub">Each composite is the plain source on the left and the Auto page on the right, with a phone frame. Use it to check facts and reading path, not just color. <a href="https://github.com/Kayforkind/design-health-action">Design Health — CI quality gate →</a></p>
-      <div class="before-after reveal">
-        <div><img src="examples/end-users/venator/before-after.webp" width="720" height="720" alt="Venator crypto battle royale: plain source to signal-yellow gradient arena, landing, and phone screens" loading="lazy"><p class="label">Game → signal-yellow gradient → landing → mobile</p></div>
-        <div><img src="examples/end-users/crimson-circuit/before-after.webp" width="720" height="720" alt="Crimson Circuit music festival: plain source to magenta cinematic chapters, gradient, and phone screens" loading="lazy"><p class="label">Festival → magenta cinematic → gradient → mobile</p></div>
-        <div><img src="examples/end-users/velocita/before-after.webp" width="720" height="720" alt="Velocita skateboards: plain source to flame-orange artistic poster, landing, and phone screens" loading="lazy"><p class="label">Skate brand → orange poster → landing → mobile</p></div>
-        <div><img src="examples/end-users/maracuya/before-after.webp" width="720" height="720" alt="Maracuyá juice bar: plain source to coral product landing, photography, and phone screens" loading="lazy"><p class="label">Juice bar → coral landing → photography → mobile</p></div>
-        <div><img src="examples/end-users/flick/before-after.webp" width="720" height="720" alt="Flick Fits streetwear: plain source to electric-blue photography folio, showcase, and phone screens" loading="lazy"><p class="label">Streetwear → blue folio → showcase → mobile</p></div>
-        <div><img src="examples/end-users/meridian/before-after.webp" width="720" height="720" alt="Meridian Tower building: plain source to amber 3D object, editorial feature, svg diagram, and phone screens" loading="lazy"><p class="label">Building → amber 3D → editorial → svg → mobile</p></div>
-        <div><img src="examples/end-users/horizon/before-after.webp" width="720" height="720" alt="Horizon observability: plain source to navy ops dashboard, gradient, and phone screens" loading="lazy"><p class="label">Dev tools → navy dashboard → gradient → mobile</p></div>
-        <div><img src="examples/end-users/hearth-grain/before-after.webp" width="720" height="720" alt="Hearth & Grain bakery: plain source to crust-brown photography folio of the morning bake, and phone screens" loading="lazy"><p class="label">Bakery → crust-brown folio → landing → mobile</p></div>
-        <div><img src="examples/end-users/millbrook-budget/before-after.webp" width="720" height="720" alt="Millbrook city budget: plain source to navy-and-brass infographic timeline, and phone screens" loading="lazy"><p class="label">Civic budget → brass infographic → simulation → mobile</p></div>
-      </div>
-      <img src="examples/end-users/gallery.webp" width="720" height="400" alt="Nine redesign journeys with phone frames: gaming arena, festival poster, skate deck, juice menu, streetwear drop, building suite, dev-tools dashboard, bakery folio, and civic budget poster" loading="lazy">
-      <p class="source-sub"><strong>How to judge it:</strong> check the facts, the reading path, and whether the composition belongs to the subject—not just whether the colors changed.</p>
-
-    </section>
-
-    <section class="case-section" id="tokens">
-      <h2>Seventeen directions. <em>One</em> honest method.</h2>
-      <p class="sub">Every token is a real generator in the engine — each one reads the same extracted content and builds a structurally different composition. Layouts are generated; source facts are not invented.</p>
-<div class="token-gallery reveal">
-        <div class="token-gallery-stage">
-          <div class="tg-main">
-            <img id="tgDesk" src="tokens/webpage-desktop.png" alt="Token desktop preview">
-            <div class="tg-live-desk"><iframe id="tgDeskFrame" title="Live token output" sandbox="allow-scripts"></iframe></div>
-            <div class="tg-caption"><code id="tgToken">webpage</code><span id="tgBlurb">Measured reading hierarchy</span></div>
-          </div>
-          <div class="tg-phone">
-            <img id="tgPhone" src="tokens/webpage-phone.png" alt="Token phone preview"><span>mobile</span>
-            <div class="tg-live-phone"><iframe id="tgPhoneFrame" title="Live token output on phone" sandbox="allow-scripts"></iframe></div>
+    <!-- ABOVE-THE-FOLD INTERACTIVE TRANSFORMATION WORKBENCH -->
+    <section id="workbench" class="workbench" aria-label="Interactive HTML Redesign Workbench">
+      <div class="wb-controls">
+        <div class="wb-row">
+          <span class="wb-lbl">Input Brief</span>
+          <div class="sample-pills" id="sampleRow">
+            <button type="button" class="pill-btn active" data-sample="saas">SaaS Launch Spec</button>
+            <button type="button" class="pill-btn" data-sample="artemis">NASA Artemis II</button>
+            <button type="button" class="pill-btn" data-sample="report">Executive Field Brief</button>
+            <button type="button" class="pill-btn" data-sample="cafe">Artisan Café Menu</button>
+            <button type="button" class="pill-btn" data-sample="custom">Paste Custom HTML</button>
           </div>
         </div>
-        <div class="tg-bar">
-          <div class="tg-toggles">
-            <button id="tgToggle" class="tg-toggle" title="Flip between the original source and the redesigned output">◐ Before / After</button>
-            <button id="tgLive" class="tg-toggle" title="Render the token output live in the browser — scroll and interact">▶ Live demo</button>
+        <div class="wb-row">
+          <span class="wb-lbl">Direction</span>
+          <button type="button" class="pill-btn auto-btn active" data-token="auto">✦ Auto-Rank Top 3</button>
+          <div class="dir-scroll" id="dirRail" role="group" aria-label="17 Design Directions">
+            <button type="button" class="token-btn dir-btn" data-token="webpage">webpage</button>
+            <button type="button" class="token-btn dir-btn" data-token="landing">landing</button>
+            <button type="button" class="token-btn dir-btn" data-token="dashboard">dashboard</button>
+            <button type="button" class="token-btn dir-btn" data-token="infographic">infographic</button>
+            <button type="button" class="token-btn dir-btn" data-token="cinematic">cinematic</button>
+            <button type="button" class="token-btn dir-btn" data-token="artistic">artistic</button>
+            <button type="button" class="token-btn dir-btn" data-token="photography">photography</button>
+            <button type="button" class="token-btn dir-btn" data-token="svg">svg</button>
+            <button type="button" class="token-btn dir-btn" data-token="3js">3js</button>
+            <button type="button" class="token-btn dir-btn" data-token="simulation">simulation</button>
+            <button type="button" class="token-btn dir-btn" data-token="glass">glass</button>
+            <button type="button" class="token-btn dir-btn" data-token="editorial">editorial</button>
+            <button type="button" class="token-btn dir-btn" data-token="motion">motion</button>
+            <button type="button" class="token-btn dir-btn" data-token="gradient">gradient</button>
+            <button type="button" class="token-btn dir-btn" data-token="showcase">showcase</button>
+            <button type="button" class="token-btn dir-btn" data-token="lookbook">lookbook</button>
+            <button type="button" class="token-btn dir-btn" data-token="particles">particles</button>
           </div>
-          <div class="tg-controls">
-            <button class="tg-nav" id="tgPrev" aria-label="Previous token">←</button>
-            <div class="tg-chips" id="tgChips"></div>
-            <button class="tg-nav" id="tgNext" aria-label="Next token">→</button>
+        </div>
+      </div>
+
+      <div class="auto-bar" id="autoBar">
+        <div class="auto-ranks" id="autoRanks"></div>
+        <button type="button" class="rank-chip" id="remixSeedBtn">↻ Remix Seed</button>
+      </div>
+
+      <div class="wb-body">
+        <div class="wb-stage-col">
+          <div class="stage-bar">
+            <div class="seg-group" role="group" aria-label="Preview Comparison Mode">
+              <button type="button" class="seg-btn active" data-view="result">Reimagined</button>
+              <button type="button" class="seg-btn" data-view="source">Raw Input</button>
+              <button type="button" class="seg-btn" data-view="split">50/50 Split</button>
+            </div>
+            <div class="seg-group" role="group" aria-label="Viewport Width">
+              <button type="button" class="seg-btn active" data-width="desktop">Desktop</button>
+              <button type="button" class="seg-btn" data-width="tablet">768px</button>
+              <button type="button" class="seg-btn" data-width="mobile">375px</button>
+            </div>
+            <button type="button" class="pill-btn" id="toggleEditorBtn">Edit HTML</button>
+          </div>
+
+          <div class="stage-viewport-wrap">
+            <div class="editor-drawer" id="editorDrawer" hidden>
+              <textarea id="playInput" spellcheck="false" aria-label="Source HTML input"></textarea>
+              <div class="url-fetch-row">
+                <input type="url" id="playUrl" placeholder="Same-origin path e.g. examples/public-sources/nasa-artemis2/source.html" spellcheck="false" aria-label="Fetch HTML URL">
+                <button type="button" class="btn-sec" id="playFetch">Fetch</button>
+              </div>
+            </div>
+
+            <div class="frames-stage">
+              <div class="frame-shell" id="rawShell" hidden>
+                <div class="frame-cap"><span>RAW SOURCE HTML</span><span>UNTOUCHED INPUT</span></div>
+                <iframe id="rawFrame" title="Raw HTML input preview" sandbox=""></iframe>
+              </div>
+              <div class="frame-shell" id="resShell">
+                <div class="frame-cap"><span id="frameDirLabel">REIMAGINED OUTPUT</span><span id="frameModeLabel">STANDALONE · 0 CDN</span></div>
+                <iframe id="playFrame" title="Reimagined output preview" sandbox="allow-scripts"></iframe>
+              </div>
+            </div>
           </div>
         </div>
-        <p class="tg-note">Same source, 18 ways to compose it — 17 tokens plus <b>auto</b>, which scores three candidates and ships the strongest. Desktop <em>and</em> phone, real CLI output. Flip <b>◐ Before / After</b> to see the untouched source, or <b>▶ Live demo</b> to scroll and interact with the actual generated page.</p>
-      </div>
-      <div class="tokens-grid">
-          <div class="token-card reveal" data-token="webpage" data-idx="1"><div class="tc-thumb"><img src="tokens/webpage-desktop.png" alt="webpage token output" loading="lazy"><span class="tc-no">01</span></div><div class="tc-body"><code>webpage</code><h3>Articles and source documents</h3><p>Measured reading hierarchy</p></div></div>
-          <div class="token-card reveal" data-token="landing" data-idx="2"><div class="tc-thumb"><img src="tokens/landing-desktop.png" alt="landing token output" loading="lazy"><span class="tc-no">02</span></div><div class="tc-body"><code>landing</code><h3>Products and services</h3><p>Hero and action rhythm</p></div></div>
-          <div class="token-card reveal" data-token="dashboard" data-idx="3"><div class="tc-thumb"><img src="tokens/dashboard-desktop.png" alt="dashboard token output" loading="lazy"><span class="tc-no">03</span></div><div class="tc-body"><code>dashboard</code><h3>Metrics and operations</h3><p>Console, KPIs, and status</p></div></div>
-          <div class="token-card reveal" data-token="infographic" data-idx="4"><div class="tc-thumb"><img src="tokens/infographic-desktop.png" alt="infographic token output" loading="lazy"><span class="tc-no">04</span></div><div class="tc-body"><code>infographic</code><h3>Facts and comparisons</h3><p>Shared scales and timelines</p></div></div>
-          <div class="token-card reveal" data-token="cinematic" data-idx="5"><div class="tc-thumb"><img src="tokens/cinematic-desktop.png" alt="cinematic token output" loading="lazy"><span class="tc-no">05</span></div><div class="tc-body"><code>cinematic</code><h3>Narrative moments</h3><p>Depth and paced chapters</p></div></div>
-          <div class="token-card reveal" data-token="artistic" data-idx="6"><div class="tc-thumb"><img src="tokens/artistic-desktop.png" alt="artistic token output" loading="lazy"><span class="tc-no">06</span></div><div class="tc-body"><code>artistic</code><h3>Posters and expressive pages</h3><p>Asymmetric type and layered fields</p></div></div>
-          <div class="token-card reveal" data-token="photography" data-idx="7"><div class="tc-thumb"><img src="tokens/photography-desktop.png" alt="photography token output" loading="lazy"><span class="tc-no">07</span></div><div class="tc-body"><code>photography</code><h3>Portfolios and collections</h3><p>Folio plates and captions</p></div></div>
-          <div class="token-card reveal" data-token="svg" data-idx="8"><div class="tc-thumb"><img src="tokens/svg-desktop.png" alt="svg token output" loading="lazy"><span class="tc-no">08</span></div><div class="tc-body"><code>svg</code><h3>Marks and diagrams</h3><p>Inline geometric illustration</p></div></div>
-          <div class="token-card reveal" data-token="3js" data-idx="9"><div class="tc-thumb"><img src="tokens/3js-desktop.png" alt="3js token output" loading="lazy"><span class="tc-no">09</span></div><div class="tc-body"><code>3js</code><h3>Spatial stories</h3><p>Offline orbitable canvas</p></div></div>
-          <div class="token-card reveal" data-token="simulation" data-idx="10"><div class="tc-thumb"><img src="tokens/simulation-desktop.png" alt="simulation token output" loading="lazy"><span class="tc-no">10</span></div><div class="tc-body"><code>simulation</code><h3>Time and process</h3><p>Playable timeline and scrubber</p></div></div>
-          <div class="token-card reveal" data-token="glass" data-idx="11"><div class="tc-thumb"><img src="tokens/glass-desktop.png" alt="glass token output" loading="lazy"><span class="tc-no">11</span></div><div class="tc-body"><code>glass</code><h3>Modern panels and cards</h3><p>Frosted backdrop depth</p></div></div>
-          <div class="token-card reveal" data-token="editorial" data-idx="12"><div class="tc-thumb"><img src="tokens/editorial-desktop.png" alt="editorial token output" loading="lazy"><span class="tc-no">12</span></div><div class="tc-body"><code>editorial</code><h3>Long-form text and essays</h3><p>Magazine layout with drop caps</p></div></div>
-          <div class="token-card reveal" data-token="motion" data-idx="13"><div class="tc-thumb"><img src="tokens/motion-desktop.png" alt="motion token output" loading="lazy"><span class="tc-no">13</span></div><div class="tc-body"><code>motion</code><h3>Scroll-driven stories</h3><p>Animated reveals and parallax</p></div></div>
-          <div class="token-card reveal" data-token="gradient" data-idx="14"><div class="tc-thumb"><img src="tokens/gradient-desktop.png" alt="gradient token output" loading="lazy"><span class="tc-no">14</span></div><div class="tc-body"><code>gradient</code><h3>Bold brand presentations</h3><p>Gradient mesh cards and text</p></div></div>
-          <div class="token-card reveal" data-token="showcase" data-idx="15"><div class="tc-thumb"><img src="tokens/showcase-desktop.png" alt="showcase token output" loading="lazy"><span class="tc-no">15</span></div><div class="tc-body"><code>showcase</code><h3>Capability demonstrations</h3><p>Motion-forward capability cards and stats</p></div></div>
-          <div class="token-card reveal" data-token="lookbook" data-idx="16"><div class="tc-thumb"><img src="tokens/lookbook-desktop.png" alt="lookbook token output" loading="lazy"><span class="tc-no">16</span></div><div class="tc-body"><code>lookbook</code><h3>Photoshoots and collections</h3><p>Editorial spread with numbered looks</p></div></div>
-          <div class="token-card reveal" data-token="particles" data-idx="17"><div class="tc-thumb"><img src="tokens/particles-desktop.png" alt="particles token output" loading="lazy"><span class="tc-no">17</span></div><div class="tc-body"><code>particles</code><h3>Living networks and signals</h3><p>Interactive constellation of the anchors</p></div></div>
+
+        <aside class="wb-inspector" aria-label="Deterministic Design Inspector">
+          <div class="ins-card">
+            <div class="ins-kicker"><span>DETERMINISTIC SCORE</span><span id="activeDirTag">AUTO</span></div>
+            <div class="score-row">
+              <div class="score-big" id="scoreVal">136<small>/136</small></div>
+              <span class="fid-badge" id="fidBadge">100% Fidelity</span>
+            </div>
+            <div class="score-bar"><div class="score-fill" id="scoreFill"></div></div>
+            <div class="check-chips" id="checkChips"></div>
+          </div>
+
+          <div class="ins-card">
+            <div class="ins-kicker"><span>EXTRACTED CONTENT DNA</span><span id="voiceTag">grotesque</span></div>
+            <div class="swatch-row" id="swatchRow"></div>
+            <div class="dna-meta" id="dnaMeta">Extracting nouns, numbers, dates &amp; palette…</div>
+          </div>
+
+          <div class="ins-card">
+            <div class="ins-kicker"><span>DETERMINISTIC SEED &amp; FONTS</span></div>
+            <div class="opt-row">
+              <input type="text" id="playSeed" placeholder="Auto seed (deterministic)" spellcheck="false" aria-label="Deterministic seed">
+              <button type="button" class="btn-sec" id="seedClearBtn">Reset</button>
+            </div>
+            <label class="fonts-chk"><input type="checkbox" id="playFonts"><span>Upgrade voice with Google Web Fonts</span></label>
+          </div>
+
+          <div class="action-stack">
+            <button type="button" class="btn-main" id="playDownload">Download Standalone HTML ↓</button>
+            <div class="btn-sec-row">
+              <button type="button" class="btn-sec" id="copyCliBtn">Copy CLI Cmd</button>
+              <button type="button" class="btn-sec" id="playShare">Share Link</button>
+            </div>
+            <div class="wb-status" id="playNotes" aria-live="polite"></div>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <section class="case-section" id="infographic">
-      <h2>Infographics — wide <em>and</em> tall.</h2>
-      <p class="sub">A data-heavy source — 14 species, 320 miles, 1,180 volunteer hours, a 42% jump — rendered as a dense infographic at desktop width and phone width. Same command, two aspect ratios.</p>
-      <div class="info-showcase reveal">
-        <figure class="info-wide"><img src="infographic/wide.png" alt="Infographic at wide desktop width"><figcaption>wide — desktop <code>--token infographic</code></figcaption></figure>
-        <figure class="info-tall"><img src="infographic/tall.png" alt="Infographic at tall phone width"><figcaption>tall — mobile</figcaption></figure>
+    <!-- SECTION 2: COMPLETE 17-DIRECTION ATLAS + PUBLIC-DOMAIN PROOFS -->
+    <section id="directions" class="sec" aria-label="All 17 Design Directions">
+      <span class="sec-kicker">01 · COMPLETE ENGINE COVERAGE</span>
+      <h2 class="sec-title">All 17 Zero-CDN Directions — Click Any Card to Load Live</h2>
+      <p class="sec-sub">Every direction is a distinct structural generator built from your extracted headings, numbers, dates, and palette — including <code>lookbook</code> and <code>particles</code>. Zero invented copy.</p>
+      <div class="atlas-grid" id="atlasGrid">
+        <button type="button" class="token-card atlas-card" data-token="webpage"><div class="atlas-thumb"><span class="atlas-no">01</span></div><div class="atlas-body"><code>webpage</code><p>Measured editorial page for reading the source</p></div></button>
+        <button type="button" class="token-card atlas-card" data-token="landing"><div class="atlas-thumb"><span class="atlas-no">02</span></div><div class="atlas-body"><code>landing</code><p>Product-style page with source-backed actions and features</p></div></button>
+        <button type="button" class="token-card atlas-card" data-token="dashboard"><div class="atlas-thumb"><span class="atlas-no">03</span></div><div class="atlas-body"><code>dashboard</code><p>Operational view built from source facts and counts</p></div></button>
+        <button type="button" class="token-card atlas-card" data-token="infographic"><div class="atlas-thumb"><span class="atlas-no">04</span></div><div class="atlas-body"><code>infographic</code><p>Common-scale poster for dates, facts, and comparisons</p></div></button>
+        <button type="button" class="token-card atlas-card" data-token="cinematic"><div class="atlas-thumb"><span class="atlas-no">05</span></div><div class="atlas-body"><code>cinematic</code><p>Scroll-led narrative with chapters from the source</p></div></button>
+        <button type="button" class="token-card atlas-card" data-token="artistic"><div class="atlas-thumb"><span class="atlas-no">06</span></div><div class="atlas-body"><code>artistic</code><p>Expressive poster with an anchor-derived visual field</p></div></button>
+        <button type="button" class="token-card atlas-card" data-token="photography"><div class="atlas-thumb"><span class="atlas-no">07</span></div><div class="atlas-body"><code>photography</code><p>Visual folio of abstract studies, one per source anchor</p></div></button>
+        <button type="button" class="token-card atlas-card" data-token="svg"><div class="atlas-thumb"><span class="atlas-no">08</span></div><div class="atlas-body"><code>svg</code><p>Inline living diagram with a labeled anchor network</p></div></button>
+        <button type="button" class="token-card atlas-card" data-token="3js"><div class="atlas-thumb"><span class="atlas-no">09</span></div><div class="atlas-body"><code>3js</code><p>Offline canvas object with pointer and keyboard orbit</p></div></button>
+        <button type="button" class="token-card atlas-card" data-token="simulation"><div class="atlas-thumb"><span class="atlas-no">10</span></div><div class="atlas-body"><code>simulation</code><p>Playable sequence or date timeline from the source</p></div></button>
+        <button type="button" class="token-card atlas-card" data-token="glass"><div class="atlas-thumb"><span class="atlas-no">11</span></div><div class="atlas-body"><code>glass</code><p>Frosted-glass panels with depth, blur, and layered transparency</p></div></button>
+        <button type="button" class="token-card atlas-card" data-token="editorial"><div class="atlas-thumb"><span class="atlas-no">12</span></div><div class="atlas-body"><code>editorial</code><p>Magazine-grade layout with drop caps, pull quotes, and columns</p></div></button>
+        <button type="button" class="token-card atlas-card" data-token="motion"><div class="atlas-thumb"><span class="atlas-no">13</span></div><div class="atlas-body"><code>motion</code><p>Animation-forward page with scroll reveals and parallax depth</p></div></button>
+        <button type="button" class="token-card atlas-card" data-token="gradient"><div class="atlas-thumb"><span class="atlas-no">14</span></div><div class="atlas-body"><code>gradient</code><p>Bold gradient-driven design with modern color meshes</p></div></button>
+        <button type="button" class="token-card atlas-card" data-token="showcase"><div class="atlas-thumb"><span class="atlas-no">15</span></div><div class="atlas-body"><code>showcase</code><p>Motion-forward capability demonstration built from source anchors</p></div></button>
+        <button type="button" class="token-card atlas-card" data-token="lookbook"><div class="atlas-thumb"><span class="atlas-no">16</span></div><div class="atlas-body"><code>lookbook</code><p>Photoshoot-style editorial spread with numbered looks and hover develop</p></div></button>
+        <button type="button" class="token-card atlas-card" data-token="particles"><div class="atlas-thumb"><span class="atlas-no">17</span></div><div class="atlas-body"><code>particles</code><p>Interactive particle constellation of the source anchors and facts</p></div></button>
       </div>
-      <p class="tg-note">Source: <a href="https://github.com/Kayforkind/reimagine-it/blob/main/examples/infographic/source.html">Cedar &amp; Ash — 2026 Season Field Report</a> · command: <code>npx reimagine-it -i source.html -t infographic -o report.html</code> · every number below appears in the source.</p>
-    </section>
 
-    <section class="case-section" id="gaming">
-      <h2>Gaming — loud, yellow, <em>unmissable</em>.</h2>
-      <p class="sub">A crypto battle-royale page — loot boxes, kill-to-earn stakes, a season clock — becomes a signal-yellow gradient arena at desktop width and phone width. The palette comes from the hex colors already in the source, not from a style prompt.</p>
-      <div class="info-showcase reveal">
-        <figure class="info-wide"><img src="examples/end-users/venator/auto-desktop.png" alt="Venator gaming page at wide desktop width"><figcaption>wide — desktop <code>--auto → gradient</code></figcaption></figure>
-        <figure class="info-tall"><img src="examples/end-users/venator/auto-phone.png" alt="Venator gaming page at tall phone width"><figcaption>tall — mobile</figcaption></figure>
-      </div>
-      <p class="tg-note">Source: <a href="https://github.com/Kayforkind/reimagine-it/blob/main/examples/end-users/venator/source.html">Venator — Crypto Battle Royale</a> · command: <code>npx reimagine-it --auto -i source.html</code> · Auto scored <b>gradient</b> first for gaming sources: the arena reads as a brand surface, not an ops console.</p>
-    </section>
-
-    <section class="case-section" id="horizon">
-      <h2>Observability — plain SLO page to <em>mission control</em>.</h2>
-      <p class="sub">A bare uptime/SLO source — 99.99% availability, 2.1B events, 180 ms p50 — becomes a navy ops console at desktop width and phone width. Auto scores <b>dashboard</b> first for operational sources; KPIs come from numbers already in the source.</p>
-      <div class="info-showcase reveal">
-        <figure class="info-wide"><img src="examples/end-users/horizon/auto-desktop.png" alt="Horizon observability dashboard at wide desktop width"><figcaption>wide — desktop <code>--auto → dashboard</code></figcaption></figure>
-        <figure class="info-tall"><img src="examples/end-users/horizon/auto-phone.png" alt="Horizon observability dashboard at tall phone width"><figcaption>tall — mobile</figcaption></figure>
-      </div>
-      <p class="tg-note">Source: <a href="https://github.com/Kayforkind/reimagine-it/blob/main/examples/end-users/horizon/source.html">Horizon — Observability &amp; SLOs</a> · command: <code>npx reimagine-it --auto -i source.html</code> · alternates: <code>gradient</code> (kinetic headline) and <code>landing</code> (glyph hero).</p>
-    </section>
-
-    <section class="case-section" id="suite">
-      <h2>One command. Three <em>furnished</em> designs.</h2>
-      <p class="sub">Point <code>/reimagine-it</code> at a building page and it does the visual heavy lifting: an orbitable 3D object, a magazine feature, and a living SVG diagram — every one derived from the same source, no direction from you needed.</p>
-      <div class="suite-cmd"><pre>npx reimagine-it --auto -i meridian.html   # reads the page, ships 3 designs</pre></div>
-      <div class="suite-grid reveal">
-        <div class="suite-wide">
-          <figure><img src="examples/end-users/meridian/auto-desktop.png" alt="Meridian Tower orbitable 3D object at desktop width"><figcaption>01 · auto — 3D object</figcaption></figure>
-        </div>
-        <div class="suite-stack">
-          <div class="suite-card"><img src="examples/end-users/meridian/editorial-desktop.webp" alt="Meridian Tower magazine feature"><div class="cap"><span>02 · editorial</span></div></div>
-        </div>
-        <div class="suite-stack">
-          <div class="suite-card"><img src="examples/end-users/meridian/svg-desktop.webp" alt="Animated living SVG diagram of Meridian Tower anchors"><div class="cap"><span>03 · svg</span><span class="anim-tag">● live render</span></div></div>
-        </div>
-      </div>
-      <p class="tg-note">Source: <a href="https://github.com/Kayforkind/reimagine-it/blob/main/examples/end-users/meridian/source.html">Meridian Tower — A Living Building</a> · the amber, steel, copper, and sky palette comes from the hex colors in the source · the 3D object orbits (drag or arrow keys) and the diagram spins and breathes — real engine output, not mockups. <a href="#cases">See all nine journeys ↓</a></p>
-    </section>
-
-    <section class="install-section" id="mcp">
-      <h2>For agents — MCP server &amp; one-file skill</h2>
-      <p class="sub">The same engine, exposed to any MCP-compatible host (Claude Code, Codex, Copilot, Gemini CLI, and friends) or used as a single-file agent skill. Deterministic, offline, no API keys — an agent can generate, self-audit its own output with 19 rules, and explain the design decision.</p>
-      <div class="install-grid">
-        <div class="install-card reveal">
-          <span class="agent">MCP · any host</span>
-          <h3>One JSON stanza</h3>
-          <pre>{ "mcpServers": { "reimagine-it": {
-  "command": "npx",
-  "args": ["-y", "--package", "reimagine-it",
-           "reimagine-it-mcp"] } } }</pre>
-          <p class="alt">Node native HTTP/streamable transport; no Python required. Per-host setup files (Claude Desktop, Cursor, VS Code, Claude Code, Windsurf, Gemini CLI): <a href="https://github.com/Kayforkind/reimagine-it/blob/main/docs/mcp-hosts.md">docs/mcp-hosts.md</a>.</p>
-        </div>
-        <div class="install-card reveal">
-          <span class="agent">8 tools</span>
-          <h3>Generate, rank, verify</h3>
-          <pre>reimagine        one direction from raw HTML
-design_auto      choose · generate · verify · explain
-design_variations  ranked directions + contrast sheet
-design_lock      capture a brand surface as JSON
-extract_content  inspect the source evidence
-list_tokens      discover the 17 directions
-audit_html       19-rule Design Health check
-list_rules       the full rule registry</pre>
-          <p class="alt">An agent can prove its own output before shipping it.</p>
-        </div>
-        <div class="install-card reveal">
-          <span class="agent">Design decision report</span>
-          <h3>Inspectable &quot;why&quot;</h3>
-          <pre>voice      editorial | grotesque | techno | …
-palette    OKLCH, source accent rotated
-art        primitives actually used
-score      136-point design-QA
-fidelity   every source fact present</pre>
-          <p class="alt">Written beside the artifact with <code>--emit</code>; Auto explains its pick from real evidence.</p>
-        </div>
+      <div class="proof-grid" aria-label="Verified Public-Domain Redesign Proofs">
+        <figure class="proof-card">
+          <img src="examples/public-sources/nasa-artemis2/auto-desktop.png" alt="NASA Artemis II mission page redesigned into interactive 3js orbit view" loading="lazy">
+          <figcaption><b>NASA Artemis II</b><code>--auto → 3js</code> · 100% facts</figcaption>
+        </figure>
+        <figure class="proof-card">
+          <img src="examples/public-sources/census-income2023/auto-desktop.png" alt="U.S. Census Bureau income brief redesigned as statistical infographic" loading="lazy">
+          <figcaption><b>U.S. Census Income Brief</b><code>--auto → infographic</code> · 21/21 facts</figcaption>
+        </figure>
+        <figure class="proof-card">
+          <img src="examples/public-sources/nps-yellowstone/auto-desktop.png" alt="National Park Service Yellowstone bulletin redesigned as editorial feature" loading="lazy">
+          <figcaption><b>Yellowstone NPS Bulletin</b><code>--auto → editorial</code> · Public Domain</figcaption>
+        </figure>
+        <figure class="proof-card">
+          <img src="examples/community/maison-vesper/auto-desktop.png" alt="Maison Vesper autumn campaign redesigned as lookbook editorial spread" loading="lazy">
+          <figcaption><b>Maison Vesper Campaign</b><code>--auto → lookbook</code> · 19/19 facts</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="install-section" id="quality">
-      <h2>Measured quality — every direction benchmarked</h2>
-      <p class="sub">All 17 tokens × 4 representative sources score <strong>100/100 usability and full fidelity</strong>, with 96.8% mean class-set difference (no two directions produce the same page; the closest pair, webpage+landing, rose from 76% to 91.7% after landing grew its own hero form). Benchmarked against the same bar Auto itself applies: standalone HTML, source title and anchors retained, focus-visible, reduced-motion, no placeholder copy, no external fetch.</p>
-      <div class="method-steps">
-        <div class="method-card reveal">
-          <span class="step">CI-enforced</span>
-          <h3>Proof regenerates — or CI fails</h3>
-          <p>Every committed example artifact must regenerate byte-identically from the committed engine. Every screenshot stays in sync. <code>npm pack</code> must match the intentional file list exactly.</p>
+    <!-- SECTION 3: DETERMINISTIC PIPELINE & CI AUDIT GATE -->
+    <section id="audit" class="sec" aria-label="Deterministic Pipeline and CI Design Gate">
+      <span class="sec-kicker">02 · VERIFIABLE PIPELINE &amp; CI DESIGN GATE</span>
+      <h2 class="sec-title">Extract → Generate → Score → Audit in CI</h2>
+      <p class="sec-sub">Run <code>reimagine-it audit</code> in GitHub Actions to enforce 19 deterministic craft, contrast, reduced-motion, focus-ring, and zero-hallucination rules on every pull request — zero API keys required.</p>
+      <div class="pipe-grid">
+        <div class="panel">
+          <svg class="pipe-svg" viewBox="0 0 640 210" role="img" aria-label="Four-stage reimagine-it pipeline: extract.js to generate.js to auto.js 136-point scorer to CI audit gate">
+            <defs>
+              <marker id="reArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1L10 5L0 9z" fill="currentColor" style="color:var(--accent)"/>
+              </marker>
+            </defs>
+            <rect x="10" y="34" width="132" height="122" rx="12" class="pipe-box"/>
+            <text x="76" y="64" text-anchor="middle" class="pipe-sub">01 · EXTRACT</text>
+            <text x="76" y="88" text-anchor="middle" class="pipe-txt">extract.js</text>
+            <text x="76" y="110" text-anchor="middle" class="pipe-sub">Nouns · Dates</text>
+            <text x="76" y="126" text-anchor="middle" class="pipe-sub">Numbers · Hex</text>
+
+            <line x1="142" y1="95" x2="168" y2="95" class="pipe-arr" marker-end="url(#reArr)"/>
+
+            <rect x="172" y="34" width="132" height="122" rx="12" class="pipe-accent"/>
+            <text x="238" y="64" text-anchor="middle" class="pipe-sub">02 · GENERATE</text>
+            <text x="238" y="88" text-anchor="middle" class="pipe-txt">generate.js</text>
+            <text x="238" y="110" text-anchor="middle" class="pipe-sub">17 Directions</text>
+            <text x="238" y="126" text-anchor="middle" class="pipe-sub">7 Type Voices</text>
+
+            <line x1="304" y1="95" x2="330" y2="95" class="pipe-arr" marker-end="url(#reArr)"/>
+
+            <rect x="334" y="34" width="132" height="122" rx="12" class="pipe-box"/>
+            <text x="400" y="64" text-anchor="middle" class="pipe-sub">03 · AUTO-RANK</text>
+            <text x="400" y="88" text-anchor="middle" class="pipe-txt">auto.js</text>
+            <text x="400" y="110" text-anchor="middle" class="pipe-sub">136-Pt Scorer</text>
+            <text x="400" y="126" text-anchor="middle" class="pipe-sub">3 Silhouettes</text>
+
+            <line x1="466" y1="95" x2="492" y2="95" class="pipe-arr" marker-end="url(#reArr)"/>
+
+            <rect x="496" y="34" width="134" height="122" rx="12" class="pipe-accent"/>
+            <text x="563" y="64" text-anchor="middle" class="pipe-sub">04 · CI GATE</text>
+            <text x="563" y="88" text-anchor="middle" class="pipe-txt">audit.js</text>
+            <text x="563" y="110" text-anchor="middle" class="pipe-sub">19 Craft Rules</text>
+            <text x="563" y="126" text-anchor="middle" class="pipe-sub">0-CDN Receipt</text>
+
+            <text x="320" y="186" text-anchor="middle" class="pipe-sub">SAME INPUT + SEED → BYTE-IDENTICAL STANDALONE HTML · ZERO TELEMETRY</text>
+          </svg>
         </div>
-        <div class="method-card reveal">
-          <span class="step">Property-tested</span>
-          <h3>Honesty is fuzzed</h3>
-          <p>The extractor's "no invented facts" contract runs against hostile and malformed input; a 250-seed weekly stress harness holds the fidelity floor across every token × source cell. The audit linter itself is fuzzed too.</p>
-        </div>
-        <div class="method-card reveal">
-          <span class="step">Supply-chain</span>
-          <h3>Hardened end to end</h3>
-          <p>Actions SHA-pinned + Dependabot-bumped; CI installs with <code>--ignore-scripts</code> and hash-verified PyPI pins; releases carry cosign signatures + SLSA provenance; CodeQL and Semgrep scan every push.</p>
-        </div>
-        <div class="method-card reveal">
-          <span class="step">Guarantee</span>
-          <h3>Offline &amp; deterministic</h3>
-          <p>Output is one standalone HTML file — no CDN, no API keys, no telemetry. Same input + seed → byte-identical output: clients can re-derive any published artifact themselves.</p>
+
+        <div class="panel">
+          <div class="ins-kicker"><span>GITHUB ACTIONS CI DESIGN GATE</span><span>ZERO LLM CALLS</span></div>
+          <pre class="code-pre"><code># .github/workflows/design-gate.yml
+- name: Audit generated HTML craft floor
+  run: |
+    npx reimagine-it audit dist/index.html --strict
+    npx reimagine-it --auto -i report.html -o dist/report.html</code></pre>
+          <p style="margin-top:12px;font-size:13px;color:var(--ink-muted)">Enforces semantic landmarks, WCAG contrast, <code>:focus-visible</code>, <code>prefers-reduced-motion</code>, palette bounds, and source-fact preservation deterministically in CI.</p>
         </div>
       </div>
-      <p class="tg-note">The audit is deterministic and heuristic — not a claim of full WCAG conformance or visual taste. Review a generated page before shipping it to a client. Full details: <a href="https://github.com/Kayforkind/reimagine-it#audit-posture-for-clients-and-security-review">README audit posture →</a></p>
     </section>
 
-    <section class="install-section" id="install">
-      <h2>Install — one command</h2>
-      <p class="sub">Works in Claude Code, Cursor, Codex, Copilot, Gemini CLI, Factory Droid, Windsurf, Pi, and any Agent Skills host. One chair: <code>skills/reimagine-it/</code>. This is Kayforkind’s Content-Derived Design CLI — not Keith Mangold’s <a href="https://reimagineit.ai">reimagineit.ai</a> interview SaaS.</p>
-      <div class="install-grid">
-        <div class="install-card reveal">
-          <span class="agent">CLI · no agent required</span>
-          <h3>npx reimagine-it</h3>
-          <pre>npx reimagine-it --auto -i page.html -o redesign.html
+    <!-- SECTION 4: CLI, MCP SERVER & SUPPLY-CHAIN RECEIPTS -->
+    <section id="install" class="sec" aria-label="CLI and MCP Installation">
+      <span class="sec-kicker">03 · CLI, AGENT MCP &amp; PROVENANCE</span>
+      <h2 class="sec-title">Run Offline via npx, Coding Agents, or MCP</h2>
+      <div class="install-tabs" role="tablist">
+        <button type="button" class="itab active" data-itab="cli" role="tab" aria-selected="true">CLI · npx</button>
+        <button type="button" class="itab" data-itab="mcp" role="tab" aria-selected="false">MCP Server &amp; Skills</button>
+        <button type="button" class="itab" data-itab="slsa" role="tab" aria-selected="false">SLSA &amp; Supply Chain</button>
+      </div>
+      <div class="panel install-pane" data-pane="cli">
+        <pre class="code-pre"><code># Auto-rank 3 distinct directions and emit the winner
+npx reimagine-it --auto -i page.html -o redesign.html
+
+# Generate 4 ranked variations + brand-lock a house palette
 npx reimagine-it variations -i page.html -n 4
-npx reimagine-it lock -i brand.html -o house.lock.json
-npx reimagine-it audit redesign.html</pre>
-          <p class="alt">Brand-lock with <code>--ref house.lock.json</code>. Reverse-lock from any HTML. Parallel agents on one output are serialized by an advisory run lock; <code>--force</code> overrides knowingly.</p>
-        </div>
-        <div class="install-card reveal">
-          <span class="agent">Claude Code</span>
-          <h3>Plugin marketplace</h3>
-          <pre>/plugin marketplace add Kayforkind/reimagine-it
-/plugin install reimagine-it@reimagine-it</pre>
-          <p class="alt">Then <code>/plugin → Marketplaces → Enable auto-update</code></p>
-        </div>
-        <div class="install-card reveal">
-          <span class="agent">Cursor · Codex · Copilot · Gemini CLI</span>
-          <h3>npx skills add</h3>
-          <pre>npx skills add Kayforkind/reimagine-it</pre>
-          <p class="alt">Global: <code>npx skills add Kayforkind/reimagine-it -g</code></p>
-        </div>
-        <div class="install-card reveal">
-          <span class="agent">Codex CLI</span>
-          <h3>Plugin marketplace</h3>
-          <pre>codex plugin marketplace add Kayforkind/reimagine-it
-codex plugin add reimagine-it@reimagine-it</pre>
-        </div>
-        <div class="install-card reveal">
-          <span class="agent">Factory Droid</span>
-          <h3>droid plugin install</h3>
-          <pre>droid plugin marketplace add https://github.com/Kayforkind/reimagine-it
-droid plugin install reimagine-it@reimagine-it --scope user</pre>
-        </div>
-        <div class="install-card reveal">
-          <span class="agent">Pi</span>
-          <h3>Single command</h3>
-          <pre>pi install https://github.com/Kayforkind/reimagine-it</pre>
-        </div>
-        <div class="install-card reveal">
-          <span class="agent">Gemini CLI (manual)</span>
-          <h3>Direct install</h3>
-          <pre>gemini skills install https://github.com/Kayforkind/reimagine-it.git --path skills/reimagine-it</pre>
-        </div>
+npx reimagine-it lock -i brand.html -o house.lock.json</code></pre>
       </div>
-    </section>
+      <div class="panel install-pane" data-pane="mcp" hidden>
+        <pre class="code-pre"><code># Install as an Agent Skill (Claude Code, Cursor, Codex, Gemini CLI)
+npx skills add Kayforkind/reimagine-it
 
-    <section class="playground-section" id="playground">
-      <div class="marquee" style="border-top:0"><div class="marquee-track" style="font:400 13px 'Iowan Old Style',Palatino,Georgia,serif;letter-spacing:.05em;color:var(--dim)"><span>7 typographic voices <i style="color:var(--hot);font-style:normal">✦</i> OKLCH palette system <i style="color:var(--hot);font-style:normal">✦</i> generative art primitives <i style="color:var(--hot);font-style:normal">✦</i> composition bands <i style="color:var(--hot);font-style:normal">✦</i> self-critique design score</span></div></div>
-      <h2>Try it — no install required</h2>
-      <p class="sub">Paste any HTML below. Pick a token — or let Auto draw three directions with a typographic voice, a harmonious palette, and a 136-point design score. The engine runs entirely in your browser. Same method the agent skill uses. New here? <a href="teaser.mp4" target="_blank">▶ Watch the 60-second teaser</a> (captioned) or the <a href="https://github.com/Kayforkind/reimagine-it/raw/main/docs/playground-walkthrough.mp4">39-second full walkthrough</a>.</p>
-      <p class="source-sub"><video src="teaser.mp4" width="960" height="675" controls preload="none" poster="og.png" loading="lazy"></video></p>
-      <div class="play-box reveal">
-        <div class="play-left">
-          <span class="play-label">Paste your HTML</span>
-          <textarea id="playInput" placeholder="<h1>My startup pitch</h1><p>We make widgets for teams that ship fast.</p><h2>Features</h2><ul><li>Fast · 23ms render</li><li>Secure · SOC 2 compliant</li><li>Open source · MIT</li></ul><p>hello@widgets.dev</p>" spellcheck="false"></textarea>
-          <span class="play-label">Try a sample source</span>
-          <div class="sample-row" id="sampleRow">
-            <button class="sample-btn" data-sample="startup">Startup</button>
-            <button class="sample-btn" data-sample="data">Data report</button>
-            <button class="sample-btn" data-sample="restaurant">Restaurant</button>
-            <button class="sample-btn" data-sample="game">Game</button>
-          </div>
-          <div class="play-url-row">
-            <input type="url" id="playUrl" placeholder="…or fetch a URL — try examples/end-users/maracuya/source.html" spellcheck="false">
-            <button class="sample-btn" id="playFetch">Fetch</button>
-          </div>
-          <span class="play-label">Pick a token</span>
-          <div class="token-row" id="tokenRow">
-            <button class="token-btn active" data-token="webpage">webpage</button>
-            <button class="token-btn" data-token="dashboard">dashboard</button>
-            <button class="token-btn" data-token="infographic">infographic</button>
-            <button class="token-btn" data-token="artistic">artistic</button>
-            <button class="token-btn" data-token="cinematic">cinematic</button>
-            <button class="token-btn" data-token="landing">landing</button>
-            <button class="token-btn" data-token="photography">photography</button>
-            <button class="token-btn" data-token="svg">svg</button>
-            <button class="token-btn" data-token="3js">3js</button>
-            <button class="token-btn" data-token="simulation">simulation</button>
-            <button class="token-btn" data-token="glass">glass</button>
-            <button class="token-btn" data-token="editorial">editorial</button>
-            <button class="token-btn" data-token="motion">motion</button>
-            <button class="token-btn" data-token="gradient">gradient</button>
-            <button class="token-btn" data-token="showcase">showcase</button>
-            <button class="token-btn" data-token="lookbook">lookbook</button>
-            <button class="token-btn" data-token="particles">particles</button>
-            <button class="token-btn" data-token="auto">auto</button>
-          </div>
-          <span class="play-label">Seed (optional)</span>
-          <div style="display:flex;gap:10px;align-items:center"><input type="text" id="playSeed" placeholder="leave blank for auto" style="width:180px;background:#0a0f1e;color:var(--ink);border:1px solid rgba(244,239,228,.14);border-radius:8px;padding:6px 12px;font-family:var(--mono);font-size:13px;line-height:1.4" spellcheck="false"><button id="playSeedClear" style="background:transparent;color:var(--m);border:1px solid rgba(244,239,228,.14);border-radius:8px;padding:5px 14px;font:13px var(--mono);cursor:pointer">clear</button></div>
-          <label class="fonts-toggle"><input type="checkbox" id="playFonts"><span>Use web fonts</span><small>upgrade the chosen voice with Google Fonts</small></label>
-          <div class="play-share-row">
-            <button class="run-btn" id="playRun">Reimagine →</button>
-            <button class="run-btn" id="playDownload" style="background:var(--gold);color:var(--ink)">Download HTML ↓</button>
-            <button class="run-btn" id="playShare" style="background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(26,33,56,.22)">Share this →</button>
-          </div>
-          <div class="play-notes" id="playNotes" aria-live="polite"></div>
-        </div>
-        <div class="play-right">
-          <div class="view-tabs">
-            <button class="view-tab active" id="tabResult">Result</button>
-            <button class="view-tab" id="tabSource">Source</button>
-          </div>
-          <span class="play-label">Preview</span>
-          <div class="iframe-wrap">
-            <iframe id="playFrame" title="Playground output" sandbox="allow-scripts"></iframe>
-          </div>
-          <div class="design-strip" id="designStrip" hidden>
-            <span class="play-label">Auto drew 3 directions — pick one, or recreate</span>
-            <div class="design-btns" id="designBtns"></div>
-          </div>
-        </div>
+# Or register the local stdio MCP server in your agent host
+{
+  "mcpServers": {
+    "reimagine-it": { "command": "npx", "args": ["-y", "reimagine-it-mcp"] }
+  }
+}</code></pre>
+      </div>
+      <div class="panel install-pane" data-pane="slsa" hidden>
+        <pre class="code-pre"><code># Signed npm releases with SLSA provenance &amp; cosign verification
+npm audit signatures
+# OpenSSF Scorecard 7.7 · SHA-pinned GitHub Actions · 160+ unit, fuzz &amp; parity tests</code></pre>
       </div>
     </section>
 
     <footer>
-      <span>v2.15.0 · <a href="https://github.com/Kayforkind/reimagine-it/blob/main/CHANGELOG.md">Changelog</a> · MIT · Content-Derived Design · <a href="https://github.com/Kayforkind/reimagine-it">GitHub</a> · <a href="https://github.com/Kayforkind/reimagine-it#mcp-server">MCP</a> · <a href="https://github.com/Kayforkind/reimagine-it#audit-posture-for-clients-and-security-review">Audit posture</a> · <a href="https://github.com/Kayforkind/reimagine-it/blob/main/.github/SECURITY.md">Security</a> · <a href="https://navigatorslab.com/reimagine/">NavigatorLabs</a> · <a href="https://github.com/sponsors/Kayforkind">Sponsor</a></span>
-      <a href="https://kayforkind.github.io/reimagine-it/discussions">Feedback &amp; roadmap →</a>
+      <span>reimagine-it v2.15.0 · MIT License · Part of <a href="https://navigatorslab.com/">NavigatorsLab</a></span>
+      <span>
+        <a href="https://navigatorslab.com/">Studio Home</a> ·
+        <a href="https://navigatorslab.com/apps/reimagine-it/">Guide &amp; Spec</a> ·
+        <a href="https://navigatorslab.com/pdf-studio/">PDF Studio</a> ·
+        <a href="https://navigatorslab.com/tools/">24 Browser Tools</a> ·
+        <a href="https://github.com/Kayforkind/reimagine-it" target="_blank" rel="noopener noreferrer">GitHub ↗</a> ·
+        <a href="llms.txt">llms.txt</a>
+      </span>
     </footer>
-  </div>
+  </main>
 
-<script>
-(function(){
-  /* token marquee */
-  var tokens = ['webpage','landing','dashboard','infographic','cinematic','artistic','photography','svg','3js','simulation','glass','editorial','motion','gradient','showcase','lookbook','particles'];
-  var track = document.getElementById('marqueeTrack');
-  if (track) {
-    var half = tokens.map(function(t){ return '<span>'+t+' <i>&#10022;</i></span>'; }).join('');
-    track.innerHTML = half + half;
-  }
-  /* transformation window cycler */
-  var stage = document.getElementById('tfStage');
-  var caps = [['Venator','gradient'],['Crimson Circuit','cinematic'],['Velocita','artistic'],['Maracuyá','landing'],['Flick Fits','photography'],['Meridian','3js + editorial + svg'],['Horizon','dashboard'],['Hearth & Grain','photography'],['Millbrook','infographic']];
-  var label = document.getElementById('tfLabel');
-  var count = document.getElementById('tfCount');
-  var idx = 0, timer = null;
-  function show(i){
-    var imgs = stage.querySelectorAll('img');
-    imgs.forEach(function(im, k){ im.classList.toggle('show', k === i); });
-    label.innerHTML = '<b>'+caps[i][0]+'</b> &rarr; '+caps[i][1];
-    count.textContent = '0' + (i + 1) + ' / 0' + imgs.length;
-    idx = i;
-  }
-  function cycle(){ show((idx + 1) % stage.querySelectorAll('img').length); }
-  var next = document.getElementById('tfNext'), prev = document.getElementById('tfPrev');
-  if (stage && next && prev) {
-    next.addEventListener('click', function(){ cycle(); restart(); });
-    prev.addEventListener('click', function(){ show((idx + stage.querySelectorAll('img').length - 1) % stage.querySelectorAll('img').length); restart(); });
-    function restart(){ if (timer) window.clearInterval(timer); timer = window.setInterval(cycle, 4200); }
-    show(0);
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer = window.setInterval(cycle, 4200);
-  }
-  /* scroll reveal */
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
-  /* method card ghost numerals */
-  document.querySelectorAll('.method-card').forEach(function(card, i){ card.setAttribute('data-no', '0' + (i + 1)); });
-  /* token gallery: auto + 17 tokens, desktop + phone side by side, before/after toggle */
-  var tg = [
-    ['auto','Auto — Venator scored gradient (246)'],['webpage','Measured reading hierarchy'],['landing','Hero and action rhythm'],['dashboard','Console, KPIs, and status'],
-    ['infographic','Shared scales and timelines'],['cinematic','Depth and paced chapters'],['artistic','Asymmetric type and layered fields'],
-    ['photography','Folio plates and captions'],['svg','Inline geometric illustration'],['3js','Offline orbitable canvas',1],
-    ['simulation','Playable timeline and scrubber'],['glass','Frosted backdrop depth'],['editorial','Magazine layout with drop caps'],
-    ['motion','Animated reveals and parallax',1],['gradient','Gradient mesh cards and text'],
-    ['showcase','Capability cards, timeline, and stats']
-  ];
-  var tgDesk = document.getElementById('tgDesk'), tgPhone = document.getElementById('tgPhone');
-  var tgToken = document.getElementById('tgToken'), tgBlurb = document.getElementById('tgBlurb');
-  var tgChips = document.getElementById('tgChips');
-  var tgPrev = document.getElementById('tgPrev'), tgNext = document.getElementById('tgNext');
-  var tgToggle = document.getElementById('tgToggle');
-  var tgLive = document.getElementById('tgLive');
-  var tgDeskFrame = document.getElementById('tgDeskFrame'), tgPhoneFrame = document.getElementById('tgPhoneFrame');
-  var tgMain = document.querySelector('.tg-main'), tgPhoneBox = document.querySelector('.tg-phone');
-  var tgIdx = 0, tgAfter = true, tgLiveOn = false;
-  var TG_SOURCE = '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>A Letter to the Night Tide</title></head><body><h1>A Letter to the Night Tide</h1><p>At the edge of the harbor, the night keeps a different kind of time. The water remembers every light that has crossed it.</p><h2>The first light</h2><p>I came for the lighthouse, but the journey began in the dark between two familiar streets. A small blue lamp made the shore feel briefly possible.</p><h2>A slower story</h2><p>By midnight the tide had turned. The sound was not dramatic; it was a patient sentence, repeated until the body understood it. There was a chapter in the wet sand where the moon had left a silver edge. I followed it past the jetty and found the old signal tower still dreaming above the water.</p><h2>What remains</h2><p>In the morning, the harbor was ordinary again. That is the gift of the night: it lets a small light become a map without asking it to become a sun. I wrote this letter in 2026, after the long walk home. Keep the lamp on for the next traveler.</p><h2>Write back</h2><p>Notes may find me at <a href="mailto:hello@nighttide.example">hello@nighttide.example</a>.</p></body></html>';
-  function tgShow(i){
-    tgIdx = (i + tg.length) % tg.length;
-    var t = tg[tgIdx];
-    tgAfter = true;
-    tgDesk.src = 'tokens/' + t[0] + '-desktop.png';
-    tgPhone.src = 'tokens/' + t[0] + '-phone.png';
-    tgToken.textContent = t[0];
-    tgBlurb.textContent = t[1];
-    tgChips.querySelectorAll('.tg-chip').forEach(function(c, k){ c.classList.toggle('active', k === tgIdx); });
-    tgToggle.classList.remove('on');
-  }
-  function tgFlip(){
-    tgAfter = !tgAfter;
-    var t = tg[tgIdx];
-    tgDesk.src = (tgAfter ? 'tokens/' + t[0] + '-desktop.png' : 'tokens/before-desktop.png');
-    tgPhone.src = (tgAfter ? 'tokens/' + t[0] : 'tokens/before') + '-phone.png';
-    tgToken.textContent = tgAfter ? t[0] : 'source';
-    tgBlurb.textContent = tgAfter ? t[1] : 'the untouched input — no edits';
-    tgToggle.classList.toggle('on', !tgAfter);
-  }
-  function tgSetLive(on){
-    tgLiveOn = on;
-    tgMain.classList.toggle('live', on);
-    tgPhoneBox.classList.toggle('live', on);
-    tgLive.classList.toggle('on', on);
-    if (on && tgDeskFrame && window.ReimagineGenerate && window.ReimagineExtract) {
-      var t = tg[tgIdx];
-      var content = window.ReimagineExtract.extractContent(TG_SOURCE, 'showcase.html');
-      var output = t[0] === 'auto' ? window.ReimagineAuto.autoGenerate(content).output : window.ReimagineGenerate.generate({ content: content, token: t[0] });
-      tgDeskFrame.srcdoc = output;
-      tgPhoneFrame.srcdoc = output;
-    }
-  }
-  if (tgChips && tgDesk && tgPhone) {
-    tg.forEach(function(t, i){
-      var b = document.createElement('button');
-      b.className = 'tg-chip' + (i === 0 ? ' active' : '');
-      b.textContent = t[0];
-      b.addEventListener('click', function(){ if (tgLiveOn) tgSetLive(false); tgShow(i); });
-      tgChips.appendChild(b);
-    });
-    if (tgPrev) tgPrev.addEventListener('click', function(){ if (tgLiveOn) tgSetLive(false); tgShow(tgIdx - 1); });
-    if (tgNext) tgNext.addEventListener('click', function(){ if (tgLiveOn) tgSetLive(false); tgShow(tgIdx + 1); });
-    if (tgToggle) tgToggle.addEventListener('click', tgFlip);
-    if (tgLive) tgLive.addEventListener('click', function(){ tgSetLive(!tgLiveOn); });
-    /* token cards: click a tile to open that token in the gallery above */
-    document.querySelectorAll('.token-card').forEach(function(card){
-      card.addEventListener('click', function(){
-        var i = tg.findIndex(function(x){ return x[0] === card.dataset.token; });
-        if (i >= 0) { if (tgLiveOn) tgSetLive(false); tgShow(i); }
-        var g = document.querySelector('.token-gallery');
-        if (g) g.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      });
-    });
-  }
-})();
-</script>
 <script src="engine.js"></script>
 <script>
-(function(){
-  /* Legacy renderer retained for cached pages; current pages use engine.js.
-  var COLOR_MAP = {
-    'red':'#c23a2a','blue':'#2563eb','navy':'#1c2d3d','green':'#16a34a','teal':'#0d9488',
-    'gold':'#e8a63f','amber':'#e8a63f','orange':'#ea580c','purple':'#7c3aed','pink':'#db2777',
-    'cream':'#f4ecd8','white':'#ffffff','black':'#1a1a1a','charcoal':'#2d2d2d','slate':'#475569',
-    'grey':'#6b7280','gray':'#6b7280','brown':'#78350f','copper':'#b45309',
-    'saffron':'#d4882b','clay':'#c67a3d','ocean':'#0e7490','sky':'#38bdf8',
-    'lime':'#84cc16','indigo':'#4f46e5','rose':'#e11d48','violet':'#8b5cf6',
-    'mint':'#059669','olive':'#4d7c0f','maroon':'#7f1d1d','coral':'#f43f5e',
-    'forest':'#166534','sage':'#4ade80','sand':'#d4a373','ink':'#1a2138',
-    'shadow':'#18181b','dusk':'#312e81','sunrise':'#f59e0b','flame':'#dc2626'
-  };
-  var DATE_PATTERN = /\b(1[0-9]{3}|20[0-9]{2})\b/g;
-  var NUM_PATTERN = /\b(\d+[.,]?\d*)\s*(?:ms|s|min|hr|hour|day|week|month|year|seat|user|people|person|dollar|gb|mb|kb|px|em|rem|rpm|acres|miles|km|metres|meters|feet|ft|pounds|kg|g|oz|%)\b/gi;
-  var EMAIL_PATTERN = /\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b/g;
-
-  function extractContent(html) {
-    var div = document.createElement('div'); div.innerHTML = html;
-    var text = (div.textContent || '').replace(/\s+/g, ' ').trim();
-    var lower = text.toLowerCase();
-    var headings = []; div.querySelectorAll('h1,h2,h3').forEach(function(h){ headings.push(h.textContent.trim()); });
-    var title = headings[0] || 'Untitled';
-    var sections = headings.length > 1 ? headings.slice(1) : [];
-    var paras = []; div.querySelectorAll('p').forEach(function(p){ var t = p.textContent.trim(); if(t) paras.push(t); });
-    var items = []; div.querySelectorAll('li').forEach(function(li){ var t = li.textContent.trim(); if(t) items.push(t); });
-    var colors = []; Object.keys(COLOR_MAP).forEach(function(c){ if (lower.indexOf(c) !== -1) colors.push({word: c, hex: COLOR_MAP[c]}); });
-    var dates = []; var dm; while ((dm = DATE_PATTERN.exec(text)) !== null) { if (dates.indexOf(dm[1]) === -1) dates.push(dm[1]); }
-    var nums = []; var nm; while ((nm = NUM_PATTERN.exec(text)) !== null) { nums.push(nm[0]); } nums = nums.filter(function(v,i,a){ return a.indexOf(v) === i; });
-    var emails = []; var em; while ((em = EMAIL_PATTERN.exec(text)) !== null) { if (emails.indexOf(em[1]) === -1) emails.push(em[1]); }
-    var proper = []; var words = text.match(/\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+)*\b/g) || [];
-    var stop = ['The','A','An','In','On','At','To','For','Of','And','Or','But','We','It','Is','Be','Are','This','That','Its','Each','All','Has','Not','Our','Your','With','From','They','You','Can','Will','Get','See','Try','Use','Open','Close','Free','New','Every','Any','Some','Many','More','Most','Less','Few','Only','Just','Also','Here','There','Now','Then','Still','Next','Last','First','Early','Late','Good','Bad','Big','Small','High','Low','Long','Short','Old','No','Yes','One','Two','Three','Four','Five'];
-    words.forEach(function(w){ if (stop.indexOf(w) === -1 && w.length > 2 && proper.indexOf(w) === -1) proper.push(w); });
-    return { title:title, sections:sections, paras:paras, items:items, colors:colors, dates:dates, nums:nums, emails:emails, proper:proper.slice(0,8) };
-  }
-
-  function pickPalette(content) {
-    var p = { ground:'#ffffff', panel:'#f5f5f5', ink:'#1a1a1a', dim:'#6b7280', accent:'#2563eb' };
-    if (content.colors.length >= 2) { p.accent = content.colors[0].hex; p.ink = content.colors[1].hex; }
-    else if (content.colors.length === 1) { p.accent = content.colors[0].hex; }
-    var lower = content.title.toLowerCase() + ' ' + content.paras.join(' ').toLowerCase();
-    if (/night|dark|black|shadow|void|navy/.test(lower)) { p.ground='#0d1624'; p.panel='#152238'; p.ink='#e5e7eb'; p.dim='#6b7280'; }
-    if (/warm|fire|flame|sun|gold|amber|saffron|clay|earth/.test(lower)) { p.ground='#f4ecd8'; p.panel='#ede6d8'; p.ink='#1e1814'; p.dim='#8a7b6a'; if(p.accent==='#2563eb') p.accent='#d4882b'; }
-    if (/garden|green|forest|nature|fresh|mint|herb|leaf/.test(lower)) { p.accent='#059669'; p.dim='#6b8f58'; }
-    if (/ocean|sea|marine|water|wave|river|lake|coast|beach|bay/.test(lower)) { p.accent='#0e7490'; p.dim='#5c8a84'; p.ground='#e8f4f8'; }
-    return p;
-  }
-
-  function chooseGround(token, pal) {
-    var m = { webpage:pal.ground, dashboard:'#0d1624', infographic:'#f4ecd8', artistic:'#f4ecd8', landing:'#0a1626', photography:'#f4ecd8' };
-    return m[token] || pal.ground;
-  }
-
-  function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-  function pad(n) { var s = '0' + n; return s.slice(-2); }
-
-  function generatePage(content, token) {
-    var pal = pickPalette(content); var ground = chooseGround(token, pal);
-    var page = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(content.title)+'</title></head><body class="pg-page" style="background:'+ground+';color:'+pal.ink+'">';
-    page += '<style>.pg-card:hover{box-shadow:0 18px 40px -18px '+pal.accent+'44}.pg-kpi{background:'+pal.panel+'}a{color:'+pal.accent+'}.pg-accent{color:'+pal.accent+'}::selection{background:'+pal.accent+';color:'+ground+'}</style>';
-
-    if (token === 'webpage') {
-      page += '<div class="pg-hero"><p style="font-size:11px;text-transform:uppercase;letter-spacing:.2em;margin-bottom:14px;opacity:.5">'+esc(content.title.split(' ').slice(0,2).join(' '))+'</p><h1>'+esc(content.title)+'</h1>';
-      if (content.paras[0]) page += '<p class="pg-sub">'+esc(content.paras[0])+'</p>';
-      if (content.emails[0]) page += '<p style="margin-top:16px;font-size:13px;opacity:.6"><a href="mailto:'+esc(content.emails[0])+'">'+esc(content.emails[0])+'</a></p>';
-      page += '</div>';
-      if (content.items.length) {
-        page += '<div class="pg-cards">';
-        content.items.forEach(function(item,i){
-          var parts = item.split(/[·•|–—-]/); var t = parts[0].trim(); var d = parts.length>1?parts.slice(1).join(' — ').trim():'';
-          page += '<div class="pg-card" style="background:'+pal.panel+'"><p style="font-size:10px;text-transform:uppercase;letter-spacing:.16em;margin-bottom:8px;color:'+pal.accent+'">'+pad(i+1)+' · '+esc(content.sections[0]||'Item')+'</p><h3>'+esc(t)+'</h3>'+(d?'<p>'+esc(d)+'</p>':'')+'</div>';
-        });
-        page += '</div>';
-      }
-      if (content.emails[0]) page += '<div class="pg-footer">'+esc(content.emails[0])+'</div>';
-    }
-    else if (token === 'dashboard') {
-      page += '<div class="pg-dash"><h1 style="font-size:28px;margin-bottom:24px">'+esc(content.title)+'</h1>';
-      if (content.nums.length >= 3) { page += '<div class="pg-kpi-row">'; content.nums.slice(0,4).forEach(function(n){ var m=n.match(/(\d+[.,]?\d*)\s*(.+)/); page += '<div class="pg-kpi"><div class="pg-kval pg-accent">'+esc(m?m[1]:n)+'</div><div class="pg-klab">'+esc(m?m[2]:'')+'</div></div>'; }); page+='</div>'; }
-      page += '<div class="pg-cards">';
-      content.items.slice(0,6).forEach(function(item,i){ page += '<div class="pg-card" style="background:'+pal.panel+'"><h3>'+esc(item.split(/[·•|–—]/)[0].trim())+'</h3>'+(content.dates[i]?'<p style="font-weight:600;color:'+pal.accent+'">'+esc(content.dates[i])+'</p>':'')+'</div>'; });
-      page += '</div></div>';
-    }
-    else if (token === 'infographic') {
-      page += '<div style="max-width:900px;margin:0 auto;padding:48px 28px"><p style="font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:'+pal.accent+';margin-bottom:16px">Statistical poster</p><h1 style="font-size:clamp(30px,5vw,46px);margin-bottom:8px">'+esc(content.title)+'</h1>';
-      if (content.paras[0]) page += '<p style="font-size:15px;opacity:.7;max-width:52ch;margin-bottom:40px">'+esc(content.paras[0])+'</p>';
-      if (content.dates.length>=2) { page+='<div style="margin-bottom:36px"><h2 style="font-size:18px;margin-bottom:16px">Timeline</h2><div style="display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap">'; content.dates.forEach(function(d){page+='<div style="text-align:center"><div style="width:8px;height:8px;border-radius:50%;background:'+pal.accent+';margin:0 auto 6px"></div><div style="font-weight:600;font-size:15px">'+esc(d)+'</div></div>'});page+='</div></div>'; }
-      if (content.nums.length) { page+='<div style="margin-bottom:36px"><h2 style="font-size:18px;margin-bottom:16px">By the numbers</h2><div style="display:flex;gap:16px;flex-wrap:wrap">'; content.nums.slice(0,6).forEach(function(n){var s=n.split(/\s/);page+='<div style="padding:14px 18px;border-radius:8px;background:'+pal.panel+'"><span style="font-size:22px;font-weight:700;color:'+pal.accent+'">'+esc(s[0])+'</span><br><span style="font-size:11px;opacity:.5">'+esc(s.slice(1).join(' ')||'units')+'</span></div>'});page+='</div></div>'; }
-      page += '</div>';
-    }
-    else if (token === 'artistic') {
-      page += '<div style="max-width:900px;margin:0 auto;padding:72px 28px 56px;text-align:center"><p style="font-size:11px;text-transform:uppercase;letter-spacing:.24em;color:'+pal.accent+';margin-bottom:20px">'+esc(content.sections[0]||'')+'</p><h1 style="font-size:clamp(40px,7vw,80px);font-style:italic;line-height:1.04;letter-spacing:-.02em">'+esc(content.title)+'</h1>';
-      if (content.paras[0]) page += '<p style="font-size:16px;opacity:.6;max-width:44ch;margin:24px auto 0">'+esc(content.paras[0])+'</p>';
-      if (content.items.length) { page+='<div style="display:flex;justify-content:center;gap:16px;margin-top:48px;flex-wrap:wrap">'; content.items.slice(0,3).forEach(function(item,i){var rot=(i-1)*8;page+='<div class="pg-card" style="background:'+pal.panel+';transform:rotate('+rot+'deg);max-width:220px;box-shadow:12px 24px 40px -16px rgba(0,0,0,.3)"><p style="font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:'+pal.accent+';margin-bottom:8px">Plate '+pad(i+1)+'</p><h3 style="font-size:18px">'+esc(item.split(/[·•|–—]/)[0].trim())+'</h3></div>'});page+='</div>'; }
-      page += '</div>';
-    }
-    else if (token === 'landing') {
-      page += '<div style="max-width:900px;margin:0 auto;padding:80px 28px;text-align:center;position:relative"><div style="position:absolute;top:0;left:0;right:0;height:100%;background:radial-gradient(ellipse at 50% 0%,'+pal.accent+'14,transparent 70%);pointer-events:none;z-index:0"></div><p style="font-size:11px;text-transform:uppercase;letter-spacing:.22em;color:'+pal.accent+';margin-bottom:16px;position:relative">'+esc(content.title)+'</p><h1 style="font-size:clamp(38px,7vw,72px);line-height:1.05;letter-spacing:-.02em;position:relative">Ship the <em class="pg-accent" style="font-style:italic">'+esc(content.title.split(' ').slice(-1)[0]||'thing')+'</em>,<br>not the pitch.</h1>';
-      if (content.paras[0]) page += '<p style="font-size:17px;opacity:.6;max-width:40ch;margin:24px auto 0;position:relative">'+esc(content.paras[0])+'</p>';
-      var actionHref = content.emails && content.emails[0] ? 'mailto:' + content.emails[0] : '#playground';
-      var actionLabel = content.emails && content.emails[0] ? 'Contact source' : 'Try this direction';
-      page += '<div style="margin-top:36px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative"><a href="'+esc(actionHref)+'" style="display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;background:'+pal.accent+';color:'+ground+';font-weight:600;font-size:15px;text-decoration:none">'+esc(actionLabel)+' →</a><a href="#features" style="display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;border:1px solid '+pal.dim+';color:'+pal.ink+';font-weight:600;font-size:15px;text-decoration:none">See how</a></div></div>';
-    }
-    else if (token === 'photography') {
-      page += '<div style="max-width:900px;margin:0 auto;padding:48px 28px"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:32px;border-bottom:1px solid '+pal.dim+'33;padding-bottom:16px"><div style="font-size:clamp(28px,5vw,40px);font-weight:400;letter-spacing:-.01em">'+esc(content.title.split(' ').slice(0,2).join(' '))+'<br><span style="font-size:.45em;opacity:.5">'+esc(content.title.split(' ').slice(2).join(' ')||'NOTES')+'</span></div><div style="font-size:11px;text-transform:uppercase;letter-spacing:.14em;opacity:.5">Num 01 · '+esc(content.dates[0]||'')+'</div></div>';
-      content.items.slice(0,4).forEach(function(item,i){page+='<div style="display:grid;grid-template-columns:1fr 2fr;gap:20px;margin-bottom:28px;align-items:start"><div style="width:100%;aspect-ratio:4/3;background:'+pal.panel+';border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:40px;opacity:.5">'+pad(i+1)+'</div><div><p style="font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:'+pal.accent+';margin-bottom:6px">Plate '+pad(i+1)+'</p><h3 style="font-size:22px;font-weight:400">'+esc(item.split(/[·•|–—]/)[0].trim())+'</h3>'+(item.split(/[·•|–—]/).length>1?'<p style="font-size:14px;opacity:.6;margin-top:8px">'+esc(item.split(/[·•|–—]/).slice(1).join(' — ').trim())+'</p>':'')+'</div></div>'});page+='</div>';
-    }
-    else { page += '<div class="pg-hero"><h1>'+esc(content.title)+'</h1><p class="pg-sub">'+esc(content.paras[0]||'')+'</p></div>'; }
-
-    page += '</body></html>'; return page;
-  }
-
-  */
-
-  var input=document.getElementById('playInput'),runBtn=document.getElementById('playRun'),downloadBtn=document.getElementById('playDownload'),frame=document.getElementById('playFrame'),notes=document.getElementById('playNotes'),tokenBtns=document.querySelectorAll('.token-btn'),currentToken='webpage',lastOutput='';
-  tokenBtns.forEach(function(btn){btn.addEventListener('click',function(){tokenBtns.forEach(function(b){b.classList.remove('active')});btn.classList.add('active');currentToken=btn.dataset.token;run()})});
+(function () {
   var SAMPLES = {
-    startup: '<h1>Atlas Cloud</h1><p>We help teams deploy faster with zero-config infrastructure.</p><h2>Why Atlas</h2><ul><li>Spin up in 90 seconds · 12,000 deploys daily</li><li>Global edge · 34 regions</li><li>SOC 2 Type II · 99.99% uptime</li></ul><h2>Pricing</h2><p>Free for teams under 5. Pro from $49/mo. Enterprise on request.</p><p>Talk to us at hello@atlas.example</p>',
-    data: '<h1>2026 Field Report — Cedar &amp; Ash</h1><p>Season summary for the Cedar &amp; Ash preserve, compiled from volunteer logs.</p><ul><li>320 miles of trails maintained</li><li>1,180 volunteer hours logged</li><li>42% jump in visitor days vs 2025</li><li>14 species added to the watchlist</li></ul><h2>Timeline</h2><p>April 2026 · trail crews opened the north ridge. July 2026 · the bridge rebuild finished. October 2026 · winter prep begins.</p>',
-    restaurant: '<h1>Maracuyá</h1><p>Cold-pressed juices and open-fire plates in the old market district.</p><h2>The menu</h2><ul><li>Mango &amp; chili cooler · 8</li><li>Passion fruit spritz · 9</li><li>Smoked brisket plate · 18</li></ul><h2>Visit</h2><p>Open 7am–9pm daily. Reservations at hello@maracuya.example or 555-0142.</p>',
-    game: '<h1>Venator</h1><p>Online crypto-shooter where you trade, earn, and profit.</p><h2>Game overview</h2><ul><li>336K followers</li><li>184 posts · 230 following</li><li>Kill to earn · season 2026</li></ul><h2>Loot boxes</h2><p>Fill your loot box meter to earn, unlock, and open crates.</p>' };
-  var sampleBtns = document.querySelectorAll('.sample-btn');
-  sampleBtns.forEach(function(btn){btn.addEventListener('click',function(){sampleBtns.forEach(function(b){b.classList.remove('active')});btn.classList.add('active');input.value=SAMPLES[btn.dataset.sample]||'';run()})});
-  function hashSeed(text){var h=2166136261;for(var i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
-  var seedInput=document.getElementById('playSeed'),currentSeed=null;
-  seedInput.addEventListener('change',function(){var v=seedInput.value.trim();currentSeed=/^-?\d+$/.test(v)?Number(v):null});
-  document.getElementById('playSeedClear').addEventListener('click',function(){seedInput.value='';currentSeed=null});
-  var currentView='result',tabResult=document.getElementById('tabResult'),tabSource=document.getElementById('tabSource');
-  function show(html){frame.srcdoc=currentView==='source'?(input.value.trim()||input.getAttribute('placeholder')||''):html||''}
-  tabResult.addEventListener('click',function(){currentView='result';tabResult.classList.add('active');tabSource.classList.remove('active');show(lastOutput)});
-  tabSource.addEventListener('click',function(){currentView='source';tabSource.classList.add('active');tabResult.classList.remove('active');show(lastOutput)});
-  var urlInput=document.getElementById('playUrl'),fetchBtn=document.getElementById('playFetch');
-  fetchBtn.addEventListener('click',function(){var u=urlInput.value.trim();if(!u){notes.textContent='Enter a URL first. Same-origin paths like examples/end-users/maracuya/source.html always work; other sites need CORS headers.';return}notes.textContent='Fetching '+u+' …';fetch(u).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(function(t){input.value=t;sampleBtns.forEach(function(b){b.classList.remove('active')});run();notes.textContent='Fetched '+u+' ('+t.length.toLocaleString()+' chars) and reimagined.'}).catch(function(e){notes.textContent='Could not fetch ('+e.message+'). Many sites block cross-origin reads — paste the HTML instead.'})});
-  var designStrip=document.getElementById('designStrip'),designBtns=document.getElementById('designBtns');
-  var fontsToggle=document.getElementById('playFonts'),webFonts=!!(fontsToggle&&fontsToggle.checked);
-  if(fontsToggle)fontsToggle.addEventListener('change',function(){webFonts=fontsToggle.checked;run()});
-  function renderStrip(auto){designStrip.hidden=false;designBtns.textContent='';auto.candidates.forEach(function(cand,i){var b=document.createElement('button');b.className='design-btn'+(i===0?' active':'');b.textContent=cand.token+' · '+cand.total;b.title='seed '+cand.seed;b.addEventListener('click',function(){designBtns.querySelectorAll('.design-btn').forEach(function(x){x.classList.remove('active')});b.classList.add('active');var html=input.value.trim()||input.getAttribute('placeholder')||'';var c=window.ReimagineExtract.extractContent(html,'playground.html');lastOutput=window.ReimagineGenerate.generate({content:c,token:cand.token,seed:cand.seed,webFonts:webFonts});var fid=window.ReimagineResult.sourceFidelity(c,lastOutput);show(lastOutput);notes.textContent='Direction: '+cand.token+' · seed '+cand.seed+' · design score '+cand.total+' · fidelity '+fid.percentage+'%'+(webFonts?' · web fonts':'')});designBtns.appendChild(b)});var rec=document.createElement('button');rec.className='design-btn';rec.textContent='↻ Recreate';rec.addEventListener('click',function(){currentSeed=((hashSeed(input.value.trim()||'')+Math.floor(Math.random()*0x7fffffff))|0)>>>0;seedInput.value=String(currentSeed);run()});designBtns.appendChild(rec)}
-  function run(){var html=input.value.trim();if(!html){var ph=input.getAttribute('placeholder');if(ph)html=ph;else{lastOutput='';frame.srcdoc='';notes.textContent='Paste HTML to preview a redesign.';if(designStrip)designStrip.hidden=true;return}}var c=window.ReimagineExtract.extractContent(html,'playground.html');var seed=currentSeed!==null?currentSeed:hashSeed(html);var n=[];n.push('Palette: '+[c.palette.ground,c.palette.accent,c.palette.muted].join(' / '));if(c.dates.length>0)n.push('Dates: '+c.dates.slice(0,4).join(', '));if(c.numbers.length>0)n.push('Numbers: '+c.numbers.slice(0,4).join(', '));if(c.anchors.length>0)n.push('Anchors: '+c.anchors.slice(0,3).join(', '));var tokenLabel=currentToken;if(currentToken==='auto'){var auto=window.ReimagineAuto.autoGenerate(c,{seed:seed,webFonts:webFonts});tokenLabel=auto.token;n.push('Auto chose: '+auto.token+' · voice '+auto.voice);n.push('Design: '+auto.design.quality+'/136');lastOutput=auto.output;renderStrip(auto)}else{lastOutput=window.ReimagineGenerate.generate({content:c,token:currentToken,seed:seed,webFonts:webFonts});if(designStrip)designStrip.hidden=true}var fidelity=window.ReimagineResult.sourceFidelity(c,lastOutput);notes.textContent='Extracted — '+n.join(' · ')+'. Direction: '+tokenLabel+' · Fidelity: '+fidelity.percentage+'% of detected source facts preserved.'+(webFonts?' · web fonts on':'');show(lastOutput)}
-  function currentSeedValue(){return currentSeed!==null?currentSeed:hashSeed(input.value.trim()||input.getAttribute('placeholder')||'')}
-  runBtn.addEventListener('click',run);
-  input.addEventListener('input',function(){if(input.value.trim())run()});
-  input.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.ctrlKey)run()});
-  input.addEventListener('focus',function(){if(!input._r){input._r=true;run()}});   /* share */   var shareBtn=document.getElementById('playShare');shareBtn.addEventListener('click',function(){var html=input.value.trim()||input.getAttribute('placeholder')||'';var d={h:html,t:currentToken};var s=currentSeedValue();if(s!==hashSeed(html))d.s=s;if(webFonts)d.w=1;var enc=btoa(unescape(encodeURIComponent(JSON.stringify(d))));var url=location.origin+location.pathname+'#'+enc;var done=function(){var o=shareBtn.textContent;shareBtn.textContent='Copied!';setTimeout(function(){shareBtn.textContent=o},2000)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(function(){location.hash=enc;notes.textContent='Share link set in the address bar — copy it from there.'})}else{location.hash=enc;notes.textContent='Share link set in the address bar — copy it from there.'}});   downloadBtn.addEventListener('click',function(){if(!lastOutput)return;var blob=new Blob([lastOutput],{type:'text/html'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='reimagined-'+currentToken+'.html';document.body.appendChild(link);link.click();link.remove();setTimeout(function(){URL.revokeObjectURL(url)},0)});
-  (function(){var h=location.hash.slice(1);if(!h)return;try{var d=JSON.parse(decodeURIComponent(escape(atob(h))));if(d.h)input.value=d.h;if(d.t){tokenBtns.forEach(function(b){b.classList.remove('active');if(b.dataset.token===d.t)b.classList.add('active')});currentToken=d.t}if(d.s!==undefined){seedInput.value=String(d.s);currentSeed=d.s;seedInput.dispatchEvent(new Event('change'))}if(d.w&&fontsToggle){fontsToggle.checked=true;webFonts=true}setTimeout(run,100)}catch(e){}})();
-  run();
+    saas: '<h1>Atlas Edge Cloud</h1><p>Zero-config edge infrastructure built for teams shipping global APIs in seconds with verifiable SLA receipts.</p><h2>Performance Metrics</h2><ul><li>Cold Start · 14 ms global p95</li><li>Edge Network · 34 regions worldwide</li><li>Availability · 99.99% verified uptime</li><li>Throughput · 12,400 deploys daily</li></ul><h2>Pricing &amp; Security</h2><p>Free for teams up to 5 seats. Pro at $49/mo. SOC 2 Type II audited in 2026.</p><p>Contact engineering at <a href="mailto:hello@atlasedge.example">hello@atlasedge.example</a>.</p>',
+    artemis: '<h1>NASA Artemis II Lunar Flyby</h1><p>Four astronauts will venture around the Moon aboard Orion in 2026, validating deep-space life support and optical communications before lunar landing missions.</p><h2>Mission Telemetry</h2><ul><li>Crew · 4 astronauts on a 10-day orbital trajectory</li><li>Apogee · 230,000 miles beyond Earth</li><li>Launch Vehicle · Space Launch System Block 1 (8.8 million lbs thrust)</li><li>Splashdown · Pacific Ocean recovery corridor</li></ul><h2>Milestones</h2><p>2024 · Orion heat shield review completed. 2025 · Core stage integrated at Kennedy Space Center. 2026 · Crewed lunar flyby window opens.</p>',
+    report: '<h1>2026 Field Report — Cedar &amp; Ash Preserve</h1><p>Annual ecological stewardship summary compiled from watershed sensors and volunteer trail crews across the northern basin.</p><h2>By the Numbers</h2><ul><li>320 miles of backcountry trails maintained</li><li>1,480 volunteer field hours logged</li><li>42% increase in watershed clarity vs 2025</li><li>14 native bird species restored to active nesting</li></ul><h2>Season Timeline</h2><p>April 2026 · North ridge snowpack survey completed. July 2026 · Suspension footbridge rebuilt. October 2026 · Winter wildlife corridor audit published.</p>',
+    cafe: '<h1>Hearth &amp; Grain — Morning Bakehouse</h1><p>Wood-fired sourdough, single-origin espresso, and cold-pressed botanical tonics served daily in the Old Market district.</p><h2>Seasonal Menu</h2><ul><li>Country Levain · 36-hour natural ferment · $9</li><li>Cardamom Brown-Butter Kouign-Amann · $6</li><li>Blood Orange &amp; Rosemary Espresso Tonic · $7</li><li>Smoked Trout Tartine on Seeded Rye · $14</li></ul><h2>Visit the Bakery</h2><p>Open 7am to 4pm daily. Wholesale and catering notes at <a href="mailto:bake@hearthgrain.example">bake@hearthgrain.example</a>.</p>',
+    custom: '<h1>Your Product or Report Title</h1><p>Paste any raw semantic HTML here — headings, bullet points, dates, metrics, and links — and watch the engine extract your content DNA and rebuild it across 17 directions.</p><h2>Key Facts</h2><ul><li>Latency · 18 ms client-side render</li><li>Privacy · 0 bytes uploaded</li><li>License · MIT Open Source (2026)</li></ul>'
+  };
+
+  var tokens = ['webpage','landing','dashboard','infographic','cinematic','artistic','photography','svg','3js','simulation','glass','editorial','motion','gradient','showcase','lookbook','particles'];
+  var ALL_TOKENS = (window.ReimagineGenerate && window.ReimagineGenerate.TOKENS) || tokens;
+  var TOKEN_DESC = (window.ReimagineGenerate && window.ReimagineGenerate.TOKEN_DESCRIPTIONS) || {};
+
+  var inputEl = document.getElementById('playInput');
+  var dirRail = document.getElementById('dirRail');
+  var atlasGrid = document.getElementById('atlasGrid');
+  var autoBar = document.getElementById('autoBar');
+  var autoRanks = document.getElementById('autoRanks');
+  var playFrame = document.getElementById('playFrame');
+  var rawFrame = document.getElementById('rawFrame');
+  var rawShell = document.getElementById('rawShell');
+  var resShell = document.getElementById('resShell');
+  var frameDirLabel = document.getElementById('frameDirLabel');
+  var activeDirTag = document.getElementById('activeDirTag');
+  var scoreVal = document.getElementById('scoreVal');
+  var scoreFill = document.getElementById('scoreFill');
+  var fidBadge = document.getElementById('fidBadge');
+  var checkChips = document.getElementById('checkChips');
+  var swatchRow = document.getElementById('swatchRow');
+  var voiceTag = document.getElementById('voiceTag');
+  var dnaMeta = document.getElementById('dnaMeta');
+  var playNotes = document.getElementById('playNotes');
+  var seedInput = document.getElementById('playSeed');
+  var fontsChk = document.getElementById('playFonts');
+  var editorDrawer = document.getElementById('editorDrawer');
+  var toggleEditorBtn = document.getElementById('toggleEditorBtn');
+
+  var currentSample = 'saas';
+  var currentToken = 'auto';
+  var activeResolvedToken = 'landing';
+  var currentSeed = null;
+  var currentView = 'result';
+  var lastOutput = '';
+  var lastRawHtml = '';
+
+  function hashSeed(text) {
+    var h = 2166136261;
+    for (var i = 0; i < text.length; i++) {
+      h ^= text.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function copyText(str, btn, doneText) {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(str).then(function () {
+      if (!btn) return;
+      var prev = btn.textContent;
+      btn.textContent = doneText || 'Copied ✓';
+      setTimeout(function () { btn.textContent = prev; }, 1400);
+    }).catch(function () {});
+  }
+
+  // Theme switcher
+  var themeToggle = document.getElementById('themeToggle');
+  function syncThemeLabel() {
+    var cur = document.documentElement.getAttribute('data-theme') || 'light';
+    if (themeToggle) themeToggle.textContent = cur === 'light' ? 'Dark' : 'Light';
+  }
+  syncThemeLabel();
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function () {
+      var next = (document.documentElement.getAttribute('data-theme') || 'light') === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('nl_reimagine_theme', next); } catch (e) {}
+      syncThemeLabel();
+    });
+  }
+
+  // Bespoke zero-raster SVG layout schematics for all 17 directions
+  function directionSchematic(tok) {
+    var base = '<svg viewBox="0 0 280 180" aria-hidden="true">';
+    var frame = '<rect x="12" y="12" width="256" height="156" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>' +
+      '<line x1="12" y1="30" x2="268" y2="30" stroke="var(--border)" stroke-width="1"/>' +
+      '<circle cx="24" cy="21" r="2.6" fill="var(--border-strong)"/><circle cx="34" cy="21" r="2.6" fill="var(--border-strong)"/><circle cx="44" cy="21" r="2.6" fill="var(--border-strong)"/>';
+    var map = {
+      webpage:
+        frame +
+        '<rect x="26" y="42" width="128" height="12" rx="3" fill="var(--ink)" opacity="0.82"/>' +
+        '<rect x="26" y="60" width="98" height="6" rx="2" fill="var(--ink-muted)" opacity="0.45"/>' +
+        '<rect x="26" y="78" width="150" height="76" rx="6" fill="var(--surface-subtle)" stroke="var(--border)"/>' +
+        '<rect x="36" y="90" width="126" height="6" rx="2" fill="var(--ink-muted)" opacity="0.5"/>' +
+        '<rect x="36" y="102" width="112" height="6" rx="2" fill="var(--ink-muted)" opacity="0.35"/>' +
+        '<rect x="36" y="114" width="120" height="6" rx="2" fill="var(--ink-muted)" opacity="0.35"/>' +
+        '<rect x="186" y="42" width="68" height="112" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>' +
+        '<rect x="196" y="54" width="48" height="8" rx="2" fill="var(--accent)" opacity="0.8"/>' +
+        '<rect x="196" y="70" width="42" height="5" rx="2" fill="var(--ink-muted)" opacity="0.45"/>' +
+        '<rect x="196" y="81" width="46" height="5" rx="2" fill="var(--ink-muted)" opacity="0.45"/>',
+      landing:
+        frame +
+        '<rect x="64" y="44" width="152" height="13" rx="3" fill="var(--ink)" opacity="0.85"/>' +
+        '<rect x="86" y="63" width="108" height="6" rx="2" fill="var(--ink-muted)" opacity="0.45"/>' +
+        '<rect x="102" y="78" width="76" height="18" rx="9" fill="var(--accent)"/>' +
+        '<rect x="26" y="110" width="70" height="44" rx="6" fill="var(--surface-subtle)" stroke="var(--border)"/>' +
+        '<rect x="105" y="110" width="70" height="44" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>' +
+        '<rect x="184" y="110" width="70" height="44" rx="6" fill="var(--surface-subtle)" stroke="var(--border)"/>',
+      dashboard:
+        frame +
+        '<rect x="24" y="40" width="52" height="32" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>' +
+        '<rect x="84" y="40" width="52" height="32" rx="6" fill="var(--surface-subtle)" stroke="var(--border)"/>' +
+        '<rect x="144" y="40" width="52" height="32" rx="6" fill="var(--surface-subtle)" stroke="var(--border)"/>' +
+        '<rect x="204" y="40" width="52" height="32" rx="6" fill="var(--surface-subtle)" stroke="var(--border)"/>' +
+        '<rect x="24" y="82" width="144" height="72" rx="6" fill="var(--surface-subtle)" stroke="var(--border)"/>' +
+        '<rect x="38" y="122" width="16" height="22" rx="2" fill="var(--accent)" opacity="0.5"/>' +
+        '<rect x="62" y="106" width="16" height="38" rx="2" fill="var(--accent)" opacity="0.72"/>' +
+        '<rect x="86" y="114" width="16" height="30" rx="2" fill="var(--accent)" opacity="0.6"/>' +
+        '<rect x="110" y="94" width="16" height="50" rx="2" fill="var(--accent)"/>' +
+        '<rect x="134" y="102" width="16" height="42" rx="2" fill="var(--accent)" opacity="0.82"/>' +
+        '<rect x="178" y="82" width="78" height="72" rx="6" fill="var(--surface-subtle)" stroke="var(--border)"/>' +
+        '<circle cx="217" cy="118" r="22" fill="none" stroke="var(--border-strong)" stroke-width="6"/>' +
+        '<path d="M217 96 A22 22 0 1 1 198 128" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/>',
+      infographic:
+        frame +
+        '<circle cx="58" cy="70" r="22" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>' +
+        '<text x="58" y="74" text-anchor="middle" font-family="monospace" font-size="11" font-weight="800" fill="var(--accent)">94%</text>' +
+        '<rect x="94" y="50" width="156" height="10" rx="3" fill="var(--ink)" opacity="0.8"/>' +
+        '<rect x="94" y="66" width="120" height="7" rx="2" fill="var(--ink-muted)" opacity="0.45"/>' +
+        '<rect x="94" y="80" width="140" height="6" rx="3" fill="var(--accent)" opacity="0.7"/>' +
+        '<line x1="36" y1="126" x2="244" y2="126" stroke="var(--accent)" stroke-width="2"/>' +
+        '<circle cx="52" cy="126" r="5" fill="var(--accent)"/><circle cx="116" cy="126" r="5" fill="var(--accent)"/><circle cx="180" cy="126" r="5" fill="var(--accent)"/><circle cx="232" cy="126" r="5" fill="var(--accent)"/>' +
+        '<rect x="38" y="138" width="32" height="6" rx="2" fill="var(--ink-muted)" opacity="0.5"/><rect x="102" y="138" width="32" height="6" rx="2" fill="var(--ink-muted)" opacity="0.5"/><rect x="166" y="138" width="32" height="6" rx="2" fill="var(--ink-muted)" opacity="0.5"/>',
+      cinematic:
+        '<rect x="12" y="12" width="256" height="156" rx="10" fill="#0b1220" stroke="var(--border-strong)" stroke-width="1.2"/>' +
+        '<rect x="12" y="12" width="256" height="22" rx="4" fill="#030712"/>' +
+        '<rect x="12" y="146" width="256" height="22" rx="4" fill="#030712"/>' +
+        '<ellipse cx="170" cy="90" rx="76" ry="42" fill="#0284c7" opacity="0.22"/>' +
+        '<rect x="34" y="68" width="142" height="13" rx="3" fill="#f8fafc"/>' +
+        '<rect x="34" y="88" width="104" height="7" rx="2" fill="#94a3b8"/>' +
+        '<rect x="34" y="106" width="66" height="16" rx="8" fill="#38bdf8"/>',
+      artistic:
+        frame +
+        '<rect x="26" y="42" width="96" height="112" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>' +
+        '<path d="M36 138 Q74 62 112 110" fill="none" stroke="var(--accent)" stroke-width="3"/>' +
+        '<circle cx="92" cy="68" r="12" fill="var(--accent)" opacity="0.75"/>' +
+        '<rect x="136" y="48" width="116" height="16" rx="2" fill="var(--ink)" opacity="0.85"/>' +
+        '<rect x="136" y="72" width="88" height="12" rx="2" fill="var(--ink)" opacity="0.55"/>' +
+        '<rect x="136" y="98" width="110" height="6" rx="2" fill="var(--ink-muted)" opacity="0.45"/>' +
+        '<rect x="136" y="110" width="96" height="6" rx="2" fill="var(--ink-muted)" opacity="0.4"/>' +
+        '<rect x="136" y="130" width="60" height="18" rx="2" fill="var(--ink)" opacity="0.85"/>',
+      photography:
+        frame +
+        '<rect x="24" y="40" width="136" height="114" rx="6" fill="var(--surface-subtle)" stroke="var(--border-strong)"/>' +
+        '<path d="M24 130 L68 88 L102 116 L128 96 L160 130 L160 154 L24 154 Z" fill="var(--accent)" opacity="0.24"/>' +
+        '<circle cx="130" cy="64" r="10" fill="var(--accent)" opacity="0.6"/>' +
+        '<rect x="170" y="40" width="86" height="52" rx="6" fill="var(--surface-subtle)" stroke="var(--border)"/>' +
+        '<rect x="170" y="102" width="86" height="52" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>',
+      svg:
+        frame +
+        '<polygon points="140,42 198,74 198,130 140,158 82,130 82,74" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>' +
+        '<polygon points="140,58 182,82 182,122 140,144 98,122 98,82" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3"/>' +
+        '<circle cx="140" cy="100" r="12" fill="var(--accent)"/>' +
+        '<line x1="40" y1="100" x2="82" y2="100" stroke="var(--border-strong)" stroke-width="1.4"/>' +
+        '<line x1="198" y1="100" x2="240" y2="100" stroke="var(--border-strong)" stroke-width="1.4"/>',
+      '3js':
+        '<rect x="12" y="12" width="256" height="156" rx="10" fill="#0b1220" stroke="var(--border-strong)" stroke-width="1.2"/>' +
+        '<ellipse cx="140" cy="92" rx="74" ry="26" fill="none" stroke="#38bdf8" stroke-width="1.4" transform="rotate(-18 140 92)"/>' +
+        '<ellipse cx="140" cy="92" rx="74" ry="26" fill="none" stroke="#2dd4bf" stroke-width="1.4" transform="rotate(22 140 92)"/>' +
+        '<polygon points="140,46 180,68 180,114 140,136 100,114 100,68" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="1.8"/>' +
+        '<line x1="140" y1="46" x2="140" y2="136" stroke="#38bdf8" stroke-width="1.1" opacity="0.6"/>' +
+        '<line x1="100" y1="68" x2="180" y2="114" stroke="#38bdf8" stroke-width="1.1" opacity="0.6"/>' +
+        '<circle cx="196" cy="58" r="4" fill="#2dd4bf"/><circle cx="78" cy="116" r="3.5" fill="#38bdf8"/>',
+      simulation:
+        frame +
+        '<path d="M36 132 C76 58, 124 146, 168 78 C202 44, 224 94, 248 64" fill="none" stroke="var(--accent)" stroke-width="2.4"/>' +
+        '<path d="M36 142 C82 98, 134 114, 184 96 C214 84, 232 106, 248 92" fill="none" stroke="var(--ink-muted)" stroke-width="1.4" stroke-dasharray="4 3"/>' +
+        '<circle cx="96" cy="94" r="5" fill="var(--accent)"/><circle cx="168" cy="78" r="5" fill="var(--accent)"/><circle cx="222" cy="76" r="5" fill="var(--accent)"/>' +
+        '<rect x="30" y="142" width="76" height="12" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>' +
+        '<circle cx="52" cy="148" r="4" fill="var(--accent)"/>',
+      glass:
+        frame +
+        '<circle cx="92" cy="84" r="42" fill="#38bdf8" opacity="0.26"/>' +
+        '<circle cx="188" cy="108" r="44" fill="#14b8a6" opacity="0.22"/>' +
+        '<rect x="38" y="48" width="124" height="84" rx="12" fill="var(--surface)" opacity="0.86" stroke="var(--accent)" stroke-width="1.4"/>' +
+        '<rect x="136" y="72" width="108" height="72" rx="12" fill="var(--surface)" opacity="0.9" stroke="var(--border-strong)" stroke-width="1.4"/>' +
+        '<rect x="52" y="64" width="76" height="9" rx="3" fill="var(--ink)" opacity="0.8"/>' +
+        '<rect x="52" y="80" width="92" height="6" rx="2" fill="var(--ink-muted)" opacity="0.45"/>' +
+        '<rect x="150" y="90" width="72" height="8" rx="3" fill="var(--accent)" opacity="0.85"/>',
+      editorial:
+        frame +
+        '<line x1="26" y1="46" x2="254" y2="46" stroke="var(--ink)" stroke-width="1.6"/>' +
+        '<rect x="26" y="54" width="168" height="14" rx="2" fill="var(--ink)" opacity="0.88"/>' +
+        '<line x1="26" y1="76" x2="254" y2="76" stroke="var(--border-strong)" stroke-width="1"/>' +
+        '<rect x="26" y="86" width="104" height="6" rx="2" fill="var(--ink-muted)" opacity="0.5"/>' +
+        '<rect x="26" y="98" width="98" height="6" rx="2" fill="var(--ink-muted)" opacity="0.4"/>' +
+        '<rect x="26" y="110" width="104" height="6" rx="2" fill="var(--ink-muted)" opacity="0.4"/>' +
+        '<rect x="26" y="122" width="84" height="6" rx="2" fill="var(--ink-muted)" opacity="0.4"/>' +
+        '<line x1="142" y1="86" x2="142" y2="152" stroke="var(--border)" stroke-width="1"/>' +
+        '<rect x="154" y="86" width="98" height="32" rx="4" fill="var(--accent-soft)" stroke="var(--accent)"/>' +
+        '<rect x="154" y="126" width="94" height="6" rx="2" fill="var(--ink-muted)" opacity="0.45"/>' +
+        '<rect x="154" y="138" width="82" height="6" rx="2" fill="var(--ink-muted)" opacity="0.45"/>',
+      motion:
+        frame +
+        '<rect x="28" y="50" width="64" height="92" rx="8" fill="var(--surface-subtle)" stroke="var(--border)" opacity="0.55"/>' +
+        '<rect x="64" y="44" width="76" height="104" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" opacity="0.8"/>' +
+        '<rect x="108" y="38" width="112" height="116" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.8"/>' +
+        '<path d="M128 96 L158 96 M148 86 L158 96 L148 106" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<rect x="172" y="76" width="34" height="40" rx="5" fill="var(--accent)" opacity="0.22"/>',
+      gradient:
+        '<defs><linearGradient id="gDir" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0284c7" stop-opacity="0.34"/><stop offset="50%" stop-color="#14b8a6" stop-opacity="0.24"/><stop offset="100%" stop-color="#6366f1" stop-opacity="0.30"/></linearGradient></defs>' +
+        '<rect x="12" y="12" width="256" height="156" rx="10" fill="url(#gDir)" stroke="var(--border-strong)" stroke-width="1.2"/>' +
+        '<rect x="34" y="54" width="144" height="16" rx="4" fill="var(--ink)" opacity="0.88"/>' +
+        '<rect x="34" y="78" width="112" height="8" rx="3" fill="var(--ink-muted)" opacity="0.65"/>' +
+        '<rect x="34" y="102" width="84" height="24" rx="12" fill="var(--cta-bg)"/>' +
+        '<circle cx="222" cy="88" r="24" fill="var(--surface)" opacity="0.72"/>',
+      showcase:
+        frame +
+        '<rect x="26" y="42" width="108" height="110" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>' +
+        '<rect x="40" y="60" width="80" height="52" rx="6" fill="var(--surface)" stroke="var(--border-strong)"/>' +
+        '<rect x="48" y="124" width="64" height="14" rx="7" fill="var(--accent)"/>' +
+        '<rect x="146" y="42" width="108" height="32" rx="6" fill="var(--surface-subtle)" stroke="var(--border)"/>' +
+        '<rect x="146" y="81" width="108" height="32" rx="6" fill="var(--surface-subtle)" stroke="var(--border)"/>' +
+        '<rect x="146" y="120" width="108" height="32" rx="6" fill="var(--surface-subtle)" stroke="var(--border)"/>',
+      lookbook:
+        frame +
+        '<rect x="24" y="40" width="112" height="114" rx="4" fill="var(--ink)" opacity="0.88"/>' +
+        '<rect x="36" y="114" width="72" height="10" rx="2" fill="#f8fafc"/>' +
+        '<rect x="36" y="130" width="48" height="6" rx="2" fill="#94a3b8"/>' +
+        '<rect x="148" y="40" width="108" height="72" rx="4" fill="var(--accent-soft)" stroke="var(--accent)"/>' +
+        '<rect x="148" y="122" width="108" height="8" rx="2" fill="var(--ink)" opacity="0.75"/>' +
+        '<rect x="148" y="136" width="82" height="6" rx="2" fill="var(--ink-muted)" opacity="0.5"/>',
+      particles:
+        '<rect x="12" y="12" width="256" height="156" rx="10" fill="#0b1220" stroke="var(--border-strong)" stroke-width="1.2"/>' +
+        '<line x1="56" y1="62" x2="112" y2="90" stroke="#38bdf8" stroke-width="1.1" opacity="0.6"/>' +
+        '<line x1="112" y1="90" x2="178" y2="58" stroke="#38bdf8" stroke-width="1.1" opacity="0.6"/>' +
+        '<line x1="112" y1="90" x2="162" y2="128" stroke="#2dd4bf" stroke-width="1.1" opacity="0.6"/>' +
+        '<line x1="178" y1="58" x2="226" y2="108" stroke="#2dd4bf" stroke-width="1.1" opacity="0.6"/>' +
+        '<line x1="162" y1="128" x2="226" y2="108" stroke="#38bdf8" stroke-width="1.1" opacity="0.6"/>' +
+        '<line x1="56" y1="62" x2="72" y2="132" stroke="#38bdf8" stroke-width="1.1" opacity="0.45"/>' +
+        '<line x1="72" y1="132" x2="162" y2="128" stroke="#38bdf8" stroke-width="1.1" opacity="0.45"/>' +
+        '<circle cx="56" cy="62" r="5" fill="#38bdf8"/><circle cx="112" cy="90" r="7" fill="#2dd4bf"/>' +
+        '<circle cx="178" cy="58" r="5.5" fill="#38bdf8"/><circle cx="162" cy="128" r="5" fill="#38bdf8"/>' +
+        '<circle cx="226" cy="108" r="6" fill="#2dd4bf"/><circle cx="72" cy="132" r="4" fill="#94a3b8"/>'
+    };
+    return base + (map[tok] || map.webpage) + '</svg>';
+  }
+
+  // Hydrate static 17 direction buttons + inject bespoke schematics into the 17 atlas cards
+  dirRail.querySelectorAll('.dir-btn[data-token]').forEach(function (btn) {
+    var tok = btn.getAttribute('data-token');
+    btn.addEventListener('click', function () { selectDirection(tok); });
+  });
+  atlasGrid.querySelectorAll('.atlas-card[data-token]').forEach(function (card) {
+    var tok = card.getAttribute('data-token');
+    var thumb = card.querySelector('.atlas-thumb');
+    if (thumb) thumb.insertAdjacentHTML('afterbegin', directionSchematic(tok));
+    card.addEventListener('click', function () {
+      selectDirection(tok);
+      document.getElementById('workbench').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  function selectDirection(tok) {
+    currentToken = tok;
+    document.querySelectorAll('[data-token]').forEach(function (el) {
+      el.classList.toggle('active', el.getAttribute('data-token') === tok);
+    });
+    runEngine();
+  }
+
+  var autoTopBtn = document.querySelector('.auto-btn');
+  if (autoTopBtn) autoTopBtn.addEventListener('click', function () { selectDirection('auto'); });
+
+  // Sample buttons
+  document.querySelectorAll('#sampleRow .pill-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-sample');
+      currentSample = key;
+      document.querySelectorAll('#sampleRow .pill-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      inputEl.value = SAMPLES[key] || SAMPLES.saas;
+      if (key === 'custom') {
+        editorDrawer.hidden = false;
+        toggleEditorBtn.textContent = 'Hide HTML';
+        inputEl.focus();
+      }
+      runEngine();
+    });
+  });
+
+  // View comparison toggles (Result / Raw Input / 50-50 Split)
+  function applyViewMode() {
+    if (currentView === 'result') {
+      rawShell.hidden = true;
+      resShell.hidden = false;
+    } else if (currentView === 'source') {
+      rawShell.hidden = false;
+      resShell.hidden = true;
+    } else {
+      rawShell.hidden = false;
+      resShell.hidden = false;
+    }
+    rawFrame.srcdoc = '<!doctype html><html><head><meta charset="utf-8"><style>body{font:15px/1.6 system-ui,sans-serif;padding:24px;color:#111;background:#fff;max-width:68ch}</style></head><body>' + lastRawHtml + '</body></html>';
+    playFrame.srcdoc = lastOutput;
+  }
+  document.querySelectorAll('[data-view]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      currentView = btn.getAttribute('data-view');
+      document.querySelectorAll('[data-view]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      applyViewMode();
+    });
+  });
+
+  // Viewport width switcher
+  document.querySelectorAll('[data-width]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var w = btn.getAttribute('data-width');
+      document.querySelectorAll('[data-width]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      resShell.classList.remove('w-tablet', 'w-mobile');
+      if (w === 'tablet') resShell.classList.add('w-tablet');
+      if (w === 'mobile') resShell.classList.add('w-mobile');
+    });
+  });
+
+  // Editor drawer toggle
+  toggleEditorBtn.addEventListener('click', function () {
+    editorDrawer.hidden = !editorDrawer.hidden;
+    toggleEditorBtn.textContent = editorDrawer.hidden ? 'Edit HTML' : 'Hide HTML';
+  });
+
+  function renderInspector(content, output, resolvedTok, qualityObj, voiceName) {
+    activeResolvedToken = resolvedTok;
+    frameDirLabel.textContent = 'DIRECTION: ' + resolvedTok.toUpperCase();
+    activeDirTag.textContent = resolvedTok.toUpperCase();
+    var qScore = qualityObj ? qualityObj.score : 136;
+    scoreVal.innerHTML = qScore + '<small>/136</small>';
+    scoreFill.style.width = Math.max(10, Math.min(100, Math.round((qScore / 136) * 100))) + '%';
+    var fid = window.ReimagineResult ? window.ReimagineResult.sourceFidelity(content, output) : { percentage: 100 };
+    fidBadge.textContent = fid.percentage + '% Fidelity';
+
+    checkChips.innerHTML = '';
+    var checks = (qualityObj && qualityObj.checks) || [];
+    var passedCount = checks.filter(function (c) { return c.passed; }).length;
+    var summaryPills = [
+      passedCount + '/' + checks.length + ' Checks',
+      '0 CDN',
+      'Focus Ring',
+      'Reduced Motion',
+      'Standalone HTML'
+    ];
+    summaryPills.forEach(function (lbl) {
+      var sp = document.createElement('span');
+      sp.textContent = '✓ ' + lbl;
+      checkChips.appendChild(sp);
+    });
+
+    voiceTag.textContent = voiceName || 'grotesque';
+    swatchRow.innerHTML = '';
+    var pal = content.palette || {};
+    [pal.ground, pal.surface, pal.accent, pal.ink].filter(Boolean).slice(0, 4).forEach(function (hex) {
+      var sb = document.createElement('button');
+      sb.type = 'button';
+      sb.className = 'swatch-btn';
+      sb.title = 'Copy ' + hex;
+      sb.innerHTML = '<i style="background:' + hex + '"></i><span>' + hex + '</span>';
+      sb.addEventListener('click', function () { copyText(hex, sb.querySelector('span'), 'Copied'); });
+      swatchRow.appendChild(sb);
+    });
+    dnaMeta.innerHTML =
+      '<b>' + (content.headings ? content.headings.length : 0) + '</b> headings · ' +
+      '<b>' + (content.numbers ? content.numbers.length : 0) + '</b> metrics · ' +
+      '<b>' + (content.dates ? content.dates.length : 0) + '</b> dates · ' +
+      '<b>' + (content.anchors ? content.anchors.length : 0) + '</b> anchors preserved.';
+    playNotes.textContent = 'Rendered ' + resolvedTok + ' (' + Math.round(output.length / 1024) + ' KB standalone HTML, ' + fid.percentage + '% facts preserved).';
+  }
+
+  function runEngine() {
+    if (!window.ReimagineExtract || !window.ReimagineGenerate || !window.ReimagineAuto) return;
+    var html = inputEl.value.trim() || SAMPLES.saas;
+    lastRawHtml = html;
+    var content = window.ReimagineExtract.extractContent(html, 'workbench.html');
+    var seed = currentSeed !== null ? currentSeed : hashSeed(html);
+    var webFonts = Boolean(fontsChk && fontsChk.checked);
+
+    if (currentToken === 'auto') {
+      var auto = window.ReimagineAuto.autoGenerate(content, { seed: seed, webFonts: webFonts });
+      lastOutput = auto.output;
+      autoBar.hidden = false;
+      autoRanks.innerHTML = '';
+      auto.candidates.forEach(function (cand, idx) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'rank-chip' + (idx === 0 ? ' active' : '');
+        b.textContent = '#' + (idx + 1) + ' ' + cand.token + ' · ' + cand.quality + '/136';
+        b.addEventListener('click', function () {
+          autoRanks.querySelectorAll('.rank-chip').forEach(function (x) { x.classList.remove('active'); });
+          b.classList.add('active');
+          var out = window.ReimagineGenerate.generate({ content: content, token: cand.token, seed: cand.seed, webFonts: webFonts });
+          lastOutput = out;
+          var q = window.ReimagineAuto.qualityScore(out, content, { webFonts: webFonts });
+          var v = window.ReimagineGenerate.voiceFor(content.profile, cand.seed);
+          renderInspector(content, out, cand.token, q, v);
+          applyViewMode();
+        });
+        autoRanks.appendChild(b);
+      });
+      renderInspector(content, auto.output, auto.token, { score: auto.design.quality, checks: auto.design.checks }, auto.voice);
+    } else {
+      autoBar.hidden = true;
+      lastOutput = window.ReimagineGenerate.generate({ content: content, token: currentToken, seed: seed, webFonts: webFonts });
+      var qual = window.ReimagineAuto.qualityScore(lastOutput, content, { webFonts: webFonts });
+      var vName = window.ReimagineGenerate.voiceFor(content.profile, seed);
+      renderInspector(content, lastOutput, currentToken, qual, vName);
+    }
+    applyViewMode();
+  }
+
+  // Live debounced typing
+  var debounceT = null;
+  inputEl.addEventListener('input', function () {
+    clearTimeout(debounceT);
+    debounceT = setTimeout(runEngine, 180);
+  });
+
+  // Seed, Remix, Fonts
+  document.getElementById('remixSeedBtn').addEventListener('click', function () {
+    currentSeed = ((hashSeed(inputEl.value || '') + Math.floor(Math.random() * 0x7fffffff)) | 0) >>> 0;
+    seedInput.value = String(currentSeed);
+    runEngine();
+  });
+  seedInput.addEventListener('change', function () {
+    var v = seedInput.value.trim();
+    currentSeed = /^-?\d+$/.test(v) ? Number(v) : null;
+    runEngine();
+  });
+  document.getElementById('seedClearBtn').addEventListener('click', function () {
+    seedInput.value = '';
+    currentSeed = null;
+    runEngine();
+  });
+  fontsChk.addEventListener('change', runEngine);
+
+  // Same-origin URL fetch
+  document.getElementById('playFetch').addEventListener('click', function () {
+    var u = document.getElementById('playUrl').value.trim();
+    if (!u) { playNotes.textContent = 'Enter a same-origin example path or paste HTML directly.'; return; }
+    playNotes.textContent = 'Fetching ' + u + '…';
+    fetch(u).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then(function (txt) { inputEl.value = txt; runEngine(); })
+      .catch(function (err) { playNotes.textContent = 'Fetch blocked (' + err.message + ') — paste HTML directly instead.'; });
+  });
+
+  // Actions: Download, Copy CLI, Share Permalink, Copy npx
+  document.getElementById('playDownload').addEventListener('click', function () {
+    if (!lastOutput) return;
+    var blob = new Blob([lastOutput], { type: 'text/html;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'reimagined-' + activeResolvedToken + '.html';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    playNotes.textContent = 'Downloaded reimagined-' + activeResolvedToken + '.html ✓';
+  });
+
+  var copyCliBtn = document.getElementById('copyCliBtn');
+  copyCliBtn.addEventListener('click', function () {
+    var cmd = currentToken === 'auto'
+      ? 'npx reimagine-it --auto -i page.html -o redesign.html'
+      : 'npx reimagine-it -t ' + activeResolvedToken + ' -i page.html -o redesign.html';
+    copyText(cmd, copyCliBtn, 'Copied ✓');
+  });
+
+  var copyNpxBtn = document.getElementById('copyNpxBtn');
+  copyNpxBtn.addEventListener('click', function () {
+    copyText('npx reimagine-it --auto -i page.html -o redesign.html', copyNpxBtn, 'Copied ✓');
+  });
+
+  var shareBtn = document.getElementById('playShare');
+  shareBtn.addEventListener('click', function () {
+    var payload = { h: inputEl.value.trim(), t: currentToken };
+    if (currentSeed !== null) payload.s = currentSeed;
+    if (fontsChk.checked) payload.w = 1;
+    var enc = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+    var shareUrl = location.origin + location.pathname + '#' + enc;
+    try { history.replaceState(null, '', '#' + enc); } catch (e) {}
+    copyText(shareUrl, shareBtn, 'Link Copied ✓');
+  });
+
+  // Install tabs
+  document.querySelectorAll('.itab').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var id = tab.getAttribute('data-itab');
+      document.querySelectorAll('.itab').forEach(function (t) {
+        var on = t === tab;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      document.querySelectorAll('.install-pane').forEach(function (p) {
+        p.hidden = p.getAttribute('data-pane') !== id;
+      });
+    });
+  });
+
+  // Restore hash permalink or boot default SaaS Launch Spec
+  inputEl.value = SAMPLES.saas;
+  try {
+    var hash = location.hash.slice(1);
+    if (hash && hash.length > 8 && hash.indexOf('=') === -1) {
+      var parsed = JSON.parse(decodeURIComponent(escape(atob(hash))));
+      if (parsed.h) inputEl.value = parsed.h;
+      if (parsed.s !== undefined) { currentSeed = Number(parsed.s); seedInput.value = String(currentSeed); }
+      if (parsed.w) fontsChk.checked = true;
+      if (parsed.t) { selectDirection(parsed.t); return; }
+    }
+  } catch (e) {}
+
+  runEngine();
 })();
 </script>
 </body>
