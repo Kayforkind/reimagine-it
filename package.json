@@ -81,7 +81,7 @@
     "node": ">=18"
   },
   "optionalDependencies": {
-    "@modelcontextprotocol/sdk": "^1.0.0"
+    "@modelcontextprotocol/sdk": "^1.32.3"
   },
   "bin": {
     "reimagine-it": "bin/reimagine-it.js",
